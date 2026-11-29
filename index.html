@@ -4,16 +4,32 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>WE WERE HERE | Архив</title>
-    <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Caveat:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;700&family=Cinzel:wght@600;700&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
     
     <style>
         :root {
-            --bg-color: #1a1817;
-            --text-color: #d4d0c8;
-            --accent-color: #d97736;
-            --paper-bg: #e6e1d5;
-            --paper-text: #2c2a28;
-            --handwritten: #4a3b32;
+            /* Тёмный фон */
+            --bg-color: #16130f;
+            --bg-deep: #0f0c08;
+            --text-color: #ddd6c8;
+            --text-muted: #8a7e6f;
+
+            /* Акцент — уголь/янтарь */
+            --accent-color: #d17b3f;
+            --accent-bright: #e8944f;
+
+            /* Бумага */
+            --paper-bg: #ece4d3;
+            --paper-text: #2b241d;
+            --paper-line: rgba(120, 100, 70, 0.08);
+
+            /* Рукописный */
+            --handwritten: #5a3f2b;
+            --handwritten-soft: #423a31;
+
+            /* Тени */
+            --shadow-dark: rgba(0, 0, 0, 0.55);
+            --shadow-warm: rgba(40, 25, 10, 0.45);
         }
 
         * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -21,16 +37,20 @@
         body {
             background-color: var(--bg-color);
             color: var(--text-color);
-            font-family: 'Courier Prime', monospace;
+            font-family: 'EB Garamond', 'Times New Roman', Georgia, serif;
+            font-size: 17px;
             line-height: 1.6;
             overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            text-rendering: optimizeLegibility;
         }
 
         .vignette {
             position: fixed;
             top: 0; left: 0;
             width: 100%; height: 100%;
-            background: radial-gradient(circle, transparent 40%, rgba(0,0,0,0.8) 100%);
+            background: radial-gradient(ellipse at center, transparent 45%, rgba(15, 10, 6, 0.78) 100%);
             pointer-events: none;
             z-index: 100;
         }
@@ -46,11 +66,16 @@
         }
 
         h1 {
-            font-size: 4rem;
-            letter-spacing: 5px;
-            color: #fff;
-            text-shadow: 0 0 10px rgba(217, 119, 54, 0.5);
-            margin-bottom: -1rem;
+            font-family: 'Cinzel', 'Times New Roman', serif;
+            font-weight: 700;
+            font-size: 3.4rem;
+            letter-spacing: 0.14em;
+            color: #f4ede0;
+            text-shadow:
+                0 0 30px rgba(209, 123, 63, 0.4),
+                0 4px 10px rgba(0, 0, 0, 0.55);
+            margin-bottom: -0.4rem;
+            padding-left: 0.14em;
         }
 
         .subtitle {
@@ -61,14 +86,15 @@
         }
 
         .main-media-container {
-            background: #fff;
+            background: #fbf7ef;
             padding: 1rem 1rem 3.5rem 1rem;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.7);
+            box-shadow: 0 12px 35px var(--shadow-dark);
             transform: rotate(-1deg);
             max-width: 900px;
             width: 100%;
             margin-bottom: 1.5rem;
             position: relative;
+            border-radius: 2px;
         }
 
         .video-wrapper {
@@ -105,24 +131,27 @@
         }
 
         .btn {
-            background: #2c2a28;
+            font-family: 'Courier Prime', 'Courier New', monospace;
+            background: #1f1b16;
             color: var(--text-color);
             text-decoration: none;
             padding: 10px 20px;
-            border: 2px solid var(--accent-color);
-            border-radius: 4px;
-            font-weight: bold;
+            border: 1.5px solid var(--accent-color);
+            border-radius: 3px;
+            font-weight: 700;
             transition: all 0.3s ease;
             display: flex;
             align-items: center;
             gap: 8px;
-            font-size: 0.95rem;
+            font-size: 0.9rem;
+            letter-spacing: 0.02em;
         }
 
         .btn:hover {
             background: var(--accent-color);
-            color: #fff;
-            box-shadow: 0 0 15px rgba(217, 119, 54, 0.6);
+            color: #1a1410;
+            border-color: var(--accent-bright);
+            box-shadow: 0 0 22px rgba(232, 148, 79, 0.55);
         }
 
         .story-section {
@@ -139,7 +168,9 @@
             width: 100%;
             max-height: 75vh;
             border-radius: 2px;
-            box-shadow: inset 0 0 50px rgba(0,0,0,0.1), 0 10px 30px rgba(0,0,0,0.5);
+            box-shadow:
+                inset 0 0 60px rgba(80, 60, 30, 0.08),
+                0 12px 35px var(--shadow-dark);
         }
 
         .paper-wrap::after {
@@ -149,7 +180,7 @@
             left: 0;
             right: 10px;
             height: 45px;
-            background: linear-gradient(to top, rgba(230,225,213,0.95), rgba(230,225,213,0));
+            background: linear-gradient(to top, rgba(236, 228, 211, 0.95), rgba(236, 228, 211, 0));
             pointer-events: none;
             border-radius: 0 0 2px 2px;
         }
@@ -161,47 +192,50 @@
             overflow-y: auto;
             padding: 3rem 4rem;
             border-radius: 2px;
-            background-image: 
-                linear-gradient(rgba(255,255,255,0.2) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(255,255,255,0.2) 1px, transparent 1px);
+            background-image:
+                linear-gradient(var(--paper-line) 1px, transparent 1px),
+                linear-gradient(90deg, var(--paper-line) 1px, transparent 1px);
             background-size: 20px 20px;
             scrollbar-width: thin;
-            scrollbar-color: var(--accent-color) rgba(0,0,0,0.06);
+            scrollbar-color: var(--accent-color) rgba(80, 60, 30, 0.08);
             scroll-behavior: smooth;
         }
 
         .paper::-webkit-scrollbar { width: 8px; }
         .paper::-webkit-scrollbar-track {
-            background: rgba(0,0,0,0.06);
+            background: rgba(80, 60, 30, 0.08);
             border-radius: 4px;
             margin: 6px 0;
         }
         .paper::-webkit-scrollbar-thumb {
             background: var(--accent-color);
             border-radius: 4px;
-            border: 1px solid rgba(0,0,0,0.1);
+            border: 1px solid rgba(60, 40, 20, 0.15);
         }
-        .paper::-webkit-scrollbar-thumb:hover { background: #b8632a; }
+        .paper::-webkit-scrollbar-thumb:hover { background: var(--accent-bright); }
 
         /* === Основной текст === */
         .paper > p {
             margin-bottom: 1rem;
-            font-size: 1.15rem;
+            font-family: 'EB Garamond', 'Times New Roman', Georgia, serif;
+            font-size: 1.18rem;
             text-align: justify;
-            line-height: 1.7;
+            line-height: 1.75;
             text-indent: 1.5em;
+            color: var(--paper-text);
         }
 
         .paper > p:first-of-type { text-indent: 0; }
 
-        /* === Описания кадров — как цитаты, уменьшенный шрифт === */
+        /* === Описания кадров — как цитаты === */
         .paper .frame-text > p {
             margin-bottom: 0.8rem;
-            font-size: 0.95rem;
+            font-family: 'EB Garamond', 'Times New Roman', Georgia, serif;
+            font-size: 1rem;
             text-align: justify;
-            line-height: 1.55;
+            line-height: 1.6;
             text-indent: 1.2em;
-            color: #3d3530;
+            color: var(--handwritten-soft);
         }
 
         .paper .dialog-line,
@@ -211,9 +245,9 @@
         .note-photo-container {
             float: left;
             margin: 0.3rem 1.5rem 1rem 0;
-            background: #fff;
+            background: #fdfaf4;
             padding: 0.6rem 0.6rem 2.5rem 0.6rem;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+            box-shadow: 0 4px 14px var(--shadow-warm);
             transform: rotate(-2deg);
             max-width: 300px;
             position: relative;
@@ -222,7 +256,7 @@
 
         .note-photo-container:hover {
             transform: rotate(0deg) scale(1.03);
-            box-shadow: 0 10px 28px rgba(0,0,0,0.35);
+            box-shadow: 0 12px 30px var(--shadow-warm);
         }
         
         .note-photo-container::before {
@@ -233,21 +267,21 @@
             transform: translateX(-50%);
             width: 70px;
             height: 22px;
-            background: rgba(200, 200, 200, 0.6);
-            border: 1px solid rgba(0,0,0,0.1);
-            box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+            background: rgba(200, 190, 170, 0.65);
+            border: 1px solid rgba(80, 60, 30, 0.12);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.15);
         }
 
         .note-photo-container img {
             width: 100%;
             height: auto;
             display: block;
-            filter: brightness(0.7) sepia(0.6);
+            filter: brightness(0.68) sepia(0.55) contrast(0.95);
             transition: filter 0.5s ease;
         }
 
         .note-photo-container:hover img {
-            filter: brightness(1) sepia(0.1);
+            filter: brightness(1.03) sepia(0.15) contrast(1);
         }
 
         .note-photo-caption {
@@ -264,18 +298,18 @@
         }
 
         /* === Разделитель === */
-       .scene-break {
-    text-align: center;
-    margin: 1rem 0;
-    color: var(--accent-color);
-    font-size: 1.5rem;
-    letter-spacing: 0.4em;
-    padding-left: 0.4em;
-    opacity: 0.5;
-    user-select: none;
-    clear: both;
-    text-indent: 0;
-}
+        .scene-break {
+            text-align: center;
+            margin: 1rem 0;
+            color: var(--accent-color);
+            font-size: 1.4rem;
+            letter-spacing: 0.4em;
+            padding-left: 0.4em;
+            opacity: 0.55;
+            user-select: none;
+            clear: both;
+            text-indent: 0;
+        }
 
         /* === БЛОК КАДРА (базово — мобилка) === */
         .frame-block {
@@ -287,7 +321,8 @@
 
         .frame-title {
             font-family: 'Caveat', cursive;
-            font-size: 1.9rem;
+            font-weight: 700;
+            font-size: 2rem;
             color: var(--handwritten);
             margin: 0 0 0.6rem;
             padding-left: 1.1rem;
@@ -300,7 +335,7 @@
             position: absolute;
             left: 0;
             top: 0.25em;
-            width: 5px;
+            width: 4px;
             height: 1.1em;
             background: var(--accent-color);
             border-radius: 2px;
@@ -311,9 +346,9 @@
             width: 100%;
             height: 220px;
             margin-top: 0.8rem;
-            border-radius: 4px;
+            border-radius: 3px;
             overflow: hidden;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+            box-shadow: 0 5px 16px var(--shadow-warm);
         }
 
         .frame-peek img {
@@ -345,14 +380,12 @@
                 z-index: 2;
                 transform: translateX(calc(-100% + 40px));
                 transition: transform 0.55s cubic-bezier(0.25, 0.8, 0.25, 1);
-                box-shadow: 4px 0 12px -4px rgba(0,0,0,0.3);
+                box-shadow: 4px 0 14px -4px rgba(0,0,0,0.4);
                 cursor: pointer;
-                /* Тёмная подложка под поля contain */
-                background: #1a1817;
+                background: var(--bg-deep);
                 padding: 6px;
             }
 
-            /* Картинка вписывается целиком */
             .frame-peek img {
                 object-fit: contain;
             }
@@ -372,18 +405,24 @@
 
         .paper .dialog-line {
             padding-left: 1.5rem;
+            font-family: 'EB Garamond', 'Times New Roman', Georgia, serif;
             font-style: italic;
-            color: #3a2d24;
+            font-size: 1.18rem;
+            color: #4a3528;
+            margin-bottom: 1rem;
+            text-indent: 0;
         }
 
         .paper .closing {
             font-family: 'Caveat', cursive;
-            font-size: 1.7rem;
+            font-weight: 700;
+            font-size: 1.85rem;
             color: var(--handwritten);
             text-align: center;
             margin-top: 2rem;
             line-height: 1.5;
             clear: both;
+            text-indent: 0;
         }
 
         /* === Плашка-подсказка === */
@@ -391,8 +430,8 @@
             position: absolute;
             bottom: 12px;
             left: 50%;
-            background: rgba(217, 119, 54, 0.92);
-            color: #fff;
+            background: rgba(209, 123, 63, 0.94);
+            color: #fbf5ea;
             padding: 5px 16px;
             border-radius: 20px;
             font-family: 'Caveat', cursive;
@@ -401,7 +440,7 @@
             opacity: 1;
             transition: opacity 0.4s ease;
             z-index: 20;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
             animation: hint-bounce 2s ease-in-out infinite;
         }
 
@@ -421,10 +460,14 @@
         }
 
         .gallery-section h2, .audio-section h2 {
-            font-size: 2rem;
-            margin-bottom: 0.1rem;
-            color: var(--accent-color);
+            font-family: 'Cinzel', 'Times New Roman', serif;
+            font-weight: 700;
+            font-size: 1.65rem;
+            letter-spacing: 0.18em;
+            margin-bottom: 0.4rem;
+            color: var(--accent-bright);
             text-transform: uppercase;
+            padding-left: 0.18em;
         }
 
         .carousel-wrapper {
@@ -437,10 +480,10 @@
         }
 
         .carousel-btn {
-            background: rgba(217, 119, 54, 0.8);
+            background: rgba(209, 123, 63, 0.85);
             border: none;
-            color: white;
-            font-size: 1.5rem;
+            color: #1a1410;
+            font-size: 1.3rem;
             cursor: pointer;
             border-radius: 50%;
             flex-shrink: 0;
@@ -449,11 +492,14 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            transition: background 0.3s;
+            transition: background 0.3s, box-shadow 0.3s;
             line-height: 1;
         }
 
-        .carousel-btn:hover { background: var(--accent-color); }
+        .carousel-btn:hover {
+            background: var(--accent-bright);
+            box-shadow: 0 0 20px rgba(232, 148, 79, 0.5);
+        }
 
         .gallery-grid {
             display: flex;
@@ -470,29 +516,33 @@
 
         .polaroid {
             flex: 0 0 300px;
-            background: #fff;
+            background: #fdfaf4;
             padding: 0.8rem;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.5);
-            transition: transform 0.3s;
+            box-shadow: 0 6px 18px var(--shadow-warm);
+            transition: transform 0.3s, box-shadow 0.3s;
             cursor: pointer;
             position: relative;
         }
 
         .polaroid:nth-child(even) { transform: rotate(1.5deg); }
         .polaroid:nth-child(odd) { transform: rotate(-1.5deg); }
-        .polaroid:hover { transform: scale(1.02) rotate(0deg); z-index: 10; }
+        .polaroid:hover {
+            transform: scale(1.02) rotate(0deg);
+            z-index: 10;
+            box-shadow: 0 10px 26px var(--shadow-warm);
+        }
 
         .polaroid img {
             width: 100%;
             height: 200px;
             object-fit: cover;
-            filter: grayscale(20%) sepia(20%);
+            filter: grayscale(18%) sepia(28%) contrast(0.95);
         }
 
         .audio-section {
             padding: 1rem 1rem 3rem 1rem;
             text-align: center;
-            background: rgba(0,0,0,0.3);
+            background: rgba(0, 0, 0, 0.35);
             position: relative;
             z-index: 10;
         }
@@ -501,28 +551,31 @@
             font-family: 'Caveat', cursive;
             font-size: 1.4rem;
             margin-bottom: 1rem;
-            color: #888;
+            color: var(--text-muted);
         }
 
         audio {
             width: 100%;
             max-width: 500px;
-            filter: sepia(50%) contrast(120%) hue-rotate(10deg);
+            filter: sepia(55%) contrast(110%) hue-rotate(5deg) brightness(0.95);
         }
 
         footer {
             text-align: center;
             padding: 2rem 1rem;
-            border-top: 1px solid #333;
-            font-size: 1.1rem;
+            border-top: 1px solid #2a241d;
+            font-family: 'Courier Prime', 'Courier New', monospace;
+            font-size: 1rem;
             position: relative;
             z-index: 10;
+            color: var(--text-color);
         }
 
         footer .small {
-            font-size: 0.85rem;
-            color: #666;
+            font-size: 0.82rem;
+            color: var(--text-muted);
             margin-top: 0.5rem;
+            letter-spacing: 0.03em;
         }
 
         /* === Модалка === */
@@ -532,7 +585,7 @@
             z-index: 9999;
             left: 0; top: 0;
             width: 100vw; height: 100vh;
-            background-color: rgba(0, 0, 0, 0.95);
+            background-color: rgba(8, 6, 4, 0.96);
             align-items: center;
             justify-content: center;
             flex-direction: column;
@@ -546,8 +599,8 @@
             max-width: 85vw;
             max-height: 85vh;
             object-fit: contain;
-            border: 5px solid #fff;
-            background: #fff;
+            border: 5px solid #fdfaf4;
+            background: #fdfaf4;
             padding: 10px;
             transform: scale(0.95);
             transition: transform 0.3s ease, opacity 0.18s ease;
@@ -558,7 +611,7 @@
         .close {
             position: absolute;
             top: 20px; right: 40px;
-            color: #fff;
+            color: var(--text-color);
             font-size: 50px;
             font-weight: bold;
             cursor: pointer;
@@ -566,13 +619,13 @@
             z-index: 10000;
         }
 
-        .close:hover { color: var(--accent-color); }
+        .close:hover { color: var(--accent-bright); }
 
         .modal-prev, .modal-next {
             position: absolute;
             top: 50%;
             transform: translateY(-50%);
-            color: white;
+            color: var(--text-color);
             font-size: 3rem;
             cursor: pointer;
             padding: 20px;
@@ -583,26 +636,34 @@
 
         .modal-prev { left: 20px; }
         .modal-next { right: 20px; }
-        .modal-prev:hover, .modal-next:hover { color: var(--accent-color); }
+        .modal-prev:hover, .modal-next:hover { color: var(--accent-bright); }
 
         @media (max-width: 768px) {
-            h1 { font-size: 2.5rem; }
+            body { font-size: 16px; }
+            h1 {
+                font-size: 2.2rem;
+                letter-spacing: 0.1em;
+                padding-left: 0.1em;
+            }
+            .subtitle { font-size: 1.7rem; }
             .paper-wrap { max-height: 65vh; }
             .paper { padding: 1.5rem 1.2rem; max-height: 65vh; }
-            .paper > p { font-size: 1.05rem; }
-            .paper .frame-text > p { font-size: 0.9rem; }
+            .paper > p { font-size: 1.08rem; }
+            .paper .frame-text > p { font-size: 0.95rem; }
             .note-photo-container {
                 float: none;
                 margin: 0 auto 1.5rem auto;
                 max-width: 85%;
                 transform: rotate(1deg);
             }
-            .frame-title { font-size: 1.7rem; }
-            .paper .closing { font-size: 1.45rem; }
-            .scene-break { margin: 0.8rem 0; }
+            .frame-title { font-size: 1.75rem; }
+            .paper .dialog-line { font-size: 1.08rem; }
+            .paper .closing { font-size: 1.55rem; }
+            .scene-break { margin: 0.8rem 0; font-size: 1.2rem; }
+            .gallery-section h2, .audio-section h2 { font-size: 1.3rem; letter-spacing: 0.12em; }
             .scroll-hint { font-size: 1rem; padding: 4px 12px; bottom: 8px; }
             .download-section { flex-direction: column; width: 100%; }
-            .btn { justify-content: center; }
+            .btn { justify-content: center; font-size: 0.85rem; }
             
             .carousel-btn { display: none; }
             .gallery-grid { padding: 1rem 0; }
@@ -671,7 +732,6 @@
                             <p>Я сделал несколько снимков. И в очередной раз убедился, что самые удачные фотографии получаются именно тогда, когда никто не пытается намеренно позировать или играть на камеру.</p>
                         </div>
                         <div class="frame-peek">
-                            <!-- ЗАМЕНИ НА НУЖНУЮ КАРТИНКУ (первый кадр: шары + женщина в броне) -->
                             <img src="https://upforme.ru/uploads/001c/a8/16/2/805960.png" alt="Первый кадр">
                         </div>
                     </div>
@@ -684,7 +744,6 @@
                             <p>Я поймал момент, когда она подняла на него глаза. Знаете, я повидал достаточно, чтобы научиться различать страх, притворство и настоящие чувства. Вот здесь, зуб даю, я не заметил ни грамма притворства.</p>
                         </div>
                         <div class="frame-peek">
-                            <!-- ЗАМЕНИ НА НУЖНУЮ КАРТИНКУ (второй кадр: плюшевый медведь) -->
                             <img src="https://upforme.ru/uploads/001c/a8/16/2/684223.png" alt="Второй кадр">
                         </div>
                     </div>
@@ -697,7 +756,6 @@
                             <p>Я не знал, что было внутри коробки. И, пожалуй, не хотел знать. Некоторые вещи лучше оставлять личными. Но я успел сделать снимок и это был главный мой подарок.</p>
                         </div>
                         <div class="frame-peek">
-                            <!-- ЗАМЕНИ НА НУЖНУЮ КАРТИНКУ (третий кадр: Пророк и охотница) -->
                             <img src="https://upforme.ru/uploads/001c/a8/16/2/709609.png" alt="Третий кадр">
                         </div>
                     </div>
@@ -710,7 +768,6 @@
                             <p>Я нажал на кнопку. Не знаю, что именно он ей сказал, но, судя по её реакции, получилось у него неплохо.</p>
                         </div>
                         <div class="frame-peek">
-                            <!-- ЗАМЕНИ НА НУЖНУЮ КАРТИНКУ (четвёртый кадр: Элис и розы) -->
                             <img src="https://upforme.ru/uploads/001c/a8/16/2/292120.png" alt="Четвёртый кадр">
                         </div>
                     </div>
@@ -723,7 +780,6 @@
                             <p>Я снимал их на фоне уходящего за горизонт солнца. Рядом был старый пикап, на капоте которого ещё лежали какие-то инструменты, а вокруг не было ни намёка на привычную праздничную суету. Получилось слишком красиво для этого грёбаного мира.</p>
                         </div>
                         <div class="frame-peek">
-                            <!-- ЗАМЕНИ НА НУЖНУЮ КАРТИНКУ (пятый кадр: Ниган и торт) -->
                             <img src="https://upforme.ru/uploads/001c/a8/16/2/431953.png" alt="Пятый кадр">
                         </div>
                     </div>
@@ -905,7 +961,7 @@
     </main>
 
     <footer>
-        <p>С днём рождения, автор! </p>
+        <p>С днём рождения, автор!</p>
         <p class="small">Архив оцифрован и сохранён специально для вас</p>
     </footer>
 
