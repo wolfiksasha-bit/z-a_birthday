@@ -23,6 +23,9 @@
             --paper-text: #2b241d;
             --paper-line: rgba(120, 100, 70, 0.08);
 
+            /* Подложки под фото — явно бежевые, чтобы не выглядели белыми на мобиле */
+            --photo-paper: #f2e8d4;
+
             /* Рукописный */
             --handwritten: #5a3f2b;
             --handwritten-soft: #423a31;
@@ -86,7 +89,7 @@
         }
 
         .main-media-container {
-            background: #fbf7ef;
+            background: var(--photo-paper);
             padding: 1rem 1rem 3.5rem 1rem;
             box-shadow: 0 12px 35px var(--shadow-dark);
             transform: rotate(-1deg);
@@ -245,7 +248,7 @@
         .note-photo-container {
             float: left;
             margin: 0.3rem 1.5rem 1rem 0;
-            background: #fdfaf4;
+            background: var(--photo-paper);
             padding: 0.6rem 0.6rem 2.5rem 0.6rem;
             box-shadow: 0 4px 14px var(--shadow-warm);
             transform: rotate(-2deg);
@@ -380,9 +383,12 @@
                 z-index: 2;
                 transform: translateX(calc(-100% + 40px));
                 transition: transform 0.55s cubic-bezier(0.25, 0.8, 0.25, 1);
-                box-shadow: 4px 0 14px -4px rgba(0,0,0,0.4);
+                box-shadow: 4px 0 14px -4px rgba(0,0,0,0.35);
                 cursor: pointer;
-                background: var(--bg-deep);
+                /* Полупрозрачная «морозная» подложка цвета бумаги */
+                background: rgba(236, 228, 211, 0.72);
+                -webkit-backdrop-filter: blur(10px) saturate(120%);
+                backdrop-filter: blur(10px) saturate(120%);
                 padding: 6px;
             }
 
@@ -516,7 +522,7 @@
 
         .polaroid {
             flex: 0 0 300px;
-            background: #fdfaf4;
+            background: var(--photo-paper);
             padding: 0.8rem;
             box-shadow: 0 6px 18px var(--shadow-warm);
             transition: transform 0.3s, box-shadow 0.3s;
@@ -595,13 +601,11 @@
 
         .modal.active { opacity: 1; }
 
+        /* Без подложки и рамки — фото «парит» на тёмном фоне */
         .modal-content {
             max-width: 85vw;
             max-height: 85vh;
             object-fit: contain;
-            border: 5px solid #fdfaf4;
-            background: #fdfaf4;
-            padding: 10px;
             transform: scale(0.95);
             transition: transform 0.3s ease, opacity 0.18s ease;
         }
