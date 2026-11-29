@@ -4,13 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>WE WERE HERE | Архив</title>
-    <!-- Подключаем шрифты для атмосферы -->
     <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Caveat:wght@400;700&display=swap" rel="stylesheet">
     
     <style>
-        /* =========================================
-           CSS (Стили)
-           ========================================= */
         :root {
             --bg-color: #1a1817;
             --text-color: #d4d0c8;
@@ -34,7 +30,6 @@
             overflow-x: hidden;
         }
 
-        /* Эффект старой пленки / виньетки */
         .vignette {
             position: fixed;
             top: 0;
@@ -46,7 +41,6 @@
             z-index: 100;
         }
 
-        /* Главный экран */
         .hero {
             text-align: center;
             padding: 2rem 1rem 0rem 1rem;
@@ -72,7 +66,6 @@
             margin-bottom: 1.5rem;
         }
 
-        /* Контейнер для видео */
         .main-media-container {
             background: #fff;
             padding: 1rem 1rem 3.5rem 1rem;
@@ -84,10 +77,9 @@
             position: relative;
         }
 
-        /* Обертка для видео, чтобы оно не вылезало за рамки */
         .video-wrapper {
             position: relative;
-            padding-bottom: 56.25%; /* Пропорция 16:9 */
+            padding-bottom: 56.25%;
             height: 0;
             overflow: hidden;
             background: #000;
@@ -113,7 +105,6 @@
             text-align: center;
         }
 
-        /* Кнопки скачивания */
         .download-section {
             display: flex;
             gap: 1rem;
@@ -143,7 +134,6 @@
             box-shadow: 0 0 15px rgba(217, 119, 54, 0.6);
         }
 
-        /* Текстовый блок */
         .story-section {
             padding: 0rem 1rem 2rem 1rem;
             display: flex;
@@ -173,7 +163,6 @@
             line-height: 1.7;
         }
 
-        /* Фото записки внутри текста */
         .note-photo-container {
             float: right;
             margin: 0 0 1rem 1.5rem;
@@ -215,9 +204,6 @@
             clear: both;
         }
 
-        /* =========================================
-           КАРУСЕЛЬ (Галерея)
-           ========================================= */
         .gallery-section {
             padding: 1rem 1rem 2rem 1rem;
             text-align: center;
@@ -232,26 +218,50 @@
             text-transform: uppercase;
         }
 
+        /* === ИЗМЕНЕНО: flex-обёртка с отступами, кнопки не перекрывают галерею === */
         .carousel-wrapper {
             position: relative;
-            max-width: 1000px;
+            max-width: 1100px;
             margin: 0 auto;
             display: flex;
             align-items: center;
+            gap: 15px;
         }
 
+        /* === ИЗМЕНЕНО: убрано абсолютное позиционирование, фикс. размер === */
+        .carousel-btn {
+            background: rgba(217, 119, 54, 0.8);
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            border-radius: 50%;
+            flex-shrink: 0;
+            width: 55px;
+            height: 55px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.3s;
+            line-height: 1;
+        }
+
+        .carousel-btn:hover { background: var(--accent-color); }
+
+        /* === ИЗМЕНЕНО: flex: 1 + min-width: 0 чтобы корректно сжиматься рядом с кнопками === */
         .gallery-grid {
             display: flex;
             overflow-x: auto;
             scroll-behavior: smooth;
             gap: 1.5rem;
             padding: 1rem;
-            scrollbar-width: none; /* Скрываем скроллбар Firefox */
-            width: 100%;
+            scrollbar-width: none;
+            flex: 1;
+            min-width: 0;
         }
 
         .gallery-grid::-webkit-scrollbar {
-            display: none; /* Скрываем скроллбар Chrome/Safari */
+            display: none;
         }
 
         .polaroid {
@@ -287,25 +297,6 @@
             text-align: center;
         }
 
-        /* Кнопки-стрелки карусели */
-        .carousel-btn {
-            background: rgba(217, 119, 54, 0.8);
-            border: none;
-            color: white;
-            font-size: 1.5rem;
-            cursor: pointer;
-            padding: 10px 15px;
-            border-radius: 50%;
-            position: absolute;
-            z-index: 20;
-            transition: background 0.3s;
-        }
-
-        .carousel-btn:hover { background: var(--accent-color); }
-        .carousel-btn.prev { left: -20px; }
-        .carousel-btn.next { right: -20px; }
-
-        /* Аудио */
         .audio-section {
             padding: 1rem 1rem 3rem 1rem;
             text-align: center;
@@ -327,7 +318,6 @@
             filter: sepia(50%) contrast(120%) hue-rotate(10deg);
         }
 
-        /* Подвал */
         footer {
             text-align: center;
             padding: 2rem 1rem;
@@ -343,9 +333,7 @@
             margin-top: 0.5rem;
         }
 
-        /* =========================================
-           Модальное окно (Лайтбокс с каруселью)
-           ========================================= */
+        /* === ИЗМЕНЕНО: плавное появление/исчезновение фона модалки === */
         .modal {
             display: none; 
             position: fixed;
@@ -358,8 +346,15 @@
             align-items: center;
             justify-content: center;
             flex-direction: column;
+            opacity: 0;
+            transition: opacity 0.3s ease;
         }
 
+        .modal.active {
+            opacity: 1;
+        }
+
+        /* === ИЗМЕНЕНО: добавил opacity в transition для плавной смены кадров === */
         .modal-content {
             max-width: 85vw;
             max-height: 85vh;
@@ -368,7 +363,7 @@
             background: #fff;
             padding: 10px;
             transform: scale(0.95);
-            transition: transform 0.3s ease;
+            transition: transform 0.3s ease, opacity 0.18s ease;
         }
 
         .modal.active .modal-content {
@@ -389,7 +384,6 @@
 
         .close:hover { color: var(--accent-color); }
 
-        /* Стрелки в модальном окне */
         .modal-prev, .modal-next {
             position: absolute;
             top: 50%;
@@ -408,7 +402,6 @@
         
         .modal-prev:hover, .modal-next:hover { color: var(--accent-color); }
 
-        /* Адаптив */
         @media (max-width: 768px) {
             h1 { font-size: 2.5rem; }
             .paper { padding: 1.5rem; }
@@ -416,7 +409,6 @@
             .download-section { flex-direction: column; width: 100%; }
             .btn { justify-content: center; }
             
-            /* На телефонах стрелки карусели можно скрыть, чтобы не мешали свайпу */
             .carousel-btn { display: none; }
             .gallery-grid { padding: 1rem 0; }
             
@@ -434,8 +426,7 @@
         <h1>WE WERE HERE</h1>
         <p class="subtitle">Архив безымянного фотографа</p>
         
-                <div class="main-media-container">
-            <!-- ВСТАВЛЕННЫЙ ПЛЕЕР VIMEO (ID 1251049698) -->
+        <div class="main-media-container">
             <div class="video-wrapper">
                 <iframe src="https://player.vimeo.com/video/1251049698?title=0&amp;byline=0&amp;portrait=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479" 
                         frameborder="0" 
@@ -448,23 +439,19 @@
         </div>
 
         <div class="download-section">
-            <!-- Ссылка на правильное видео Vimeo (ID 1251049698) -->
             <a href="https://vimeo.com/1251049698" target="_blank" class="btn">
                 <span>🎬</span> Скачать видео
             </a>
-            <!-- Ссылка на архив GitHub Releases -->
             <a href="https://github.com/wolfiksasha-bit/z-a_birthday/releases/download/v1.0/default.zip" download class="btn">
                 <span>📸</span> Скачать фотоархив
             </a>
-            <!-- Ссылка на музыку -->
-                        <a href="we_were_here.mp3" download class="btn">
+            <a href="we_were_here.mp3" download class="btn">
                 <span>🎵</span> Скачать песню
             </a>
         </div>
     </header>
 
     <main>
-        <!-- ТЕКСТ С ФОТО ЗАПИСКИ -->
         <section class="story-section">
             <div class="paper">
                 <div class="note-photo-container">
@@ -485,7 +472,6 @@
             </div>
         </section>
 
-        <!-- КАРУСЕЛЬ -->
         <section class="gallery-section">
             <h2>Пленка / Кадры</h2>
             
@@ -508,59 +494,58 @@
                     <div class="polaroid" onclick="openModal(4)">
                         <img src="https://upforme.ru/uploads/001c/a8/16/2/709609.png" alt="Кадр 5">
                     </div>
-
-                                        <div class="polaroid" onclick="openModal(5)">
+                    <div class="polaroid" onclick="openModal(5)">
                         <img src="https://upforme.ru/uploads/001c/a8/16/2/684223.png" alt="Кадр 6">
                     </div>
-                                        <div class="polaroid" onclick="openModal(6)">
+                    <div class="polaroid" onclick="openModal(6)">
                         <img src="https://upforme.ru/uploads/001c/a8/16/2/954077.png" alt="Кадр 7">
                     </div>
-                                        <div class="polaroid" onclick="openModal(7)">
+                    <div class="polaroid" onclick="openModal(7)">
                         <img src="https://upforme.ru/uploads/001c/a8/16/2/693083.png" alt="Кадр 8">
                     </div>
-                                        <div class="polaroid" onclick="openModal(8)">
+                    <div class="polaroid" onclick="openModal(8)">
                         <img src="https://upforme.ru/uploads/001c/a8/16/2/228147.png" alt="Кадр 9">
                     </div>
-                                        <div class="polaroid" onclick="openModal(9)">
+                    <div class="polaroid" onclick="openModal(9)">
                         <img src="https://upforme.ru/uploads/001c/a8/16/2/166324.png" alt="Кадр 10">
                     </div>
-                                        <div class="polaroid" onclick="openModal(10)">
+                    <div class="polaroid" onclick="openModal(10)">
                         <img src="https://upforme.ru/uploads/001c/a8/16/2/818693.png" alt="Кадр 11">
                     </div>
-                                        <div class="polaroid" onclick="openModal(11)">
+                    <div class="polaroid" onclick="openModal(11)">
                         <img src="https://upforme.ru/uploads/001c/a8/16/2/431953.png" alt="Кадр 12">
                     </div>
-                                        <div class="polaroid" onclick="openModal(12)">
+                    <div class="polaroid" onclick="openModal(12)">
                         <img src="https://upforme.ru/uploads/001c/a8/16/2/514503.png" alt="Кадр 13">
                     </div>
-                                        <div class="polaroid" onclick="openModal(13)">
+                    <div class="polaroid" onclick="openModal(13)">
                         <img src="https://upforme.ru/uploads/001c/a8/16/2/511666.png" alt="Кадр 14">
                     </div>
-                                        <div class="polaroid" onclick="openModal(14)">
+                    <div class="polaroid" onclick="openModal(14)">
                         <img src="https://upforme.ru/uploads/001c/a8/16/2/292120.png" alt="Кадр 15">
                     </div>
-                                        <div class="polaroid" onclick="openModal(15)">
+                    <div class="polaroid" onclick="openModal(15)">
                         <img src="https://upforme.ru/uploads/001c/a8/16/2/720154.png" alt="Кадр 16">
                     </div>
-                                        <div class="polaroid" onclick="openModal(16)">
+                    <div class="polaroid" onclick="openModal(16)">
                         <img src="https://upforme.ru/uploads/001c/a8/16/2/709609.png" alt="Кадр 17">
                     </div>
-                                        <div class="polaroid" onclick="openModal(17)">
+                    <div class="polaroid" onclick="openModal(17)">
                         <img src="https://upforme.ru/uploads/001c/a8/16/2/143564.png" alt="Кадр 18">
                     </div>
-                                        <div class="polaroid" onclick="openModal(18)">
+                    <div class="polaroid" onclick="openModal(18)">
                         <img src="https://upforme.ru/uploads/001c/a8/16/2/618964.png" alt="Кадр 19">
                     </div>
-                                        <div class="polaroid" onclick="openModal(19)">
+                    <div class="polaroid" onclick="openModal(19)">
                         <img src="https://upforme.ru/uploads/001c/a8/16/2/172582.png" alt="Кадр 20">
                     </div>
-                                        <div class="polaroid" onclick="openModal(20)">
+                    <div class="polaroid" onclick="openModal(20)">
                         <img src="https://upforme.ru/uploads/001c/a8/16/2/875116.png" alt="Кадр 21">
                     </div>
-                                        <div class="polaroid" onclick="openModal(21)">
+                    <div class="polaroid" onclick="openModal(21)">
                         <img src="https://upforme.ru/uploads/001c/a8/16/2/894351.png" alt="Кадр 22">
                     </div>
-                                        <div class="polaroid" onclick="openModal(22)">
+                    <div class="polaroid" onclick="openModal(22)">
                         <img src="https://upforme.ru/uploads/001c/a8/16/2/946825.png" alt="Кадр 23">
                     </div>
                     <div class="polaroid" onclick="openModal(23)">
@@ -605,20 +590,16 @@
                     <div class="polaroid" onclick="openModal(36)">
                         <img src="https://upforme.ru/uploads/001c/a8/16/2/623738.png" alt="Кадр 37">
                     </div>
-                                    
-                    
                 </div>
 
                 <button class="carousel-btn next" onclick="scrollGallery(1)">&#10095;</button>
             </div>
         </section>
 
-
-               <!-- АУДИО -->
         <section class="audio-section">
             <h2>Саундтрек вечера</h2>
             <p class="audio-desc">Запись с кассеты, найденной на полу мотеля.</p>
-                        <audio controls>
+            <audio controls>
                 <source src="we_were_here.mp3" type="audio/mpeg">
                 Твой браузер не поддерживает аудио.
             </audio>
@@ -631,7 +612,6 @@
         <p class="small">Архив оцифрован и сохранён. Мы были здесь.</p>
     </footer>
 
-    <!-- МОДАЛЬНОЕ ОКНО (Лайтбокс) -->
     <div id="imageModal" class="modal">
         <span class="close" onclick="closeModal()">&times;</span>
         
@@ -640,21 +620,26 @@
         <span class="modal-next" onclick="changeImage(1)">&#10095;</span>
     </div>
 
-    <!-- =========================================
-         JAVASCRIPT
-         ========================================= -->
     <script>
-        // --- Логика для листания галереи (Карусель) ---
         const galleryGrid = document.getElementById('galleryGrid');
 
+        // === ИЗМЕНЕНО: зацикливание карусели ===
         function scrollGallery(direction) {
-            galleryGrid.scrollBy({
-                left: direction * 320,
-                behavior: 'smooth'
-            });
+            const tolerance = 20;
+            const atEnd = galleryGrid.scrollLeft + galleryGrid.clientWidth >= galleryGrid.scrollWidth - tolerance;
+            const atStart = galleryGrid.scrollLeft <= tolerance;
+
+            if (direction > 0 && atEnd) {
+                // Дошли до конца — плавно возвращаемся к началу
+                galleryGrid.scrollTo({ left: 0, behavior: 'smooth' });
+            } else if (direction < 0 && atStart) {
+                // В начале — летим к концу
+                galleryGrid.scrollTo({ left: galleryGrid.scrollWidth, behavior: 'smooth' });
+            } else {
+                galleryGrid.scrollBy({ left: direction * 320, behavior: 'smooth' });
+            }
         }
 
-        // --- Логика для Модального окна (Лайтбокс) ---
         const galleryImages = Array.from(document.querySelectorAll('.polaroid img')).map(img => img.src);
         let currentIndex = 0;
 
@@ -663,10 +648,13 @@
             const modal = document.getElementById("imageModal");
             const modalImg = document.getElementById("modalImg");
             
-            modal.style.display = "flex";
-            setTimeout(() => modal.classList.add("active"), 10);
-            
+            modalImg.style.opacity = 1;
             modalImg.src = galleryImages[currentIndex];
+            modal.style.display = "flex";
+            // Даём браузеру кадр, чтобы transition по opacity сработал
+            requestAnimationFrame(() => {
+                modal.classList.add("active");
+            });
             document.body.style.overflow = "hidden";
         }
 
@@ -694,19 +682,19 @@
             setTimeout(() => {
                 modalImg.src = galleryImages[currentIndex];
                 modalImg.style.opacity = 1;
-            }, 150); 
+            }, 180);
         }
 
-        window.onclick = function(event) {
+        window.addEventListener('click', function(event) {
             const modal = document.getElementById("imageModal");
             if (event.target == modal) {
                 closeModal();
             }
-        }
+        });
 
         document.addEventListener('keydown', function(event) {
             const modal = document.getElementById("imageModal");
-            if (modal.style.display === "flex" || modal.classList.contains("active")) {
+            if (modal.classList.contains("active")) {
                 if (event.key === "Escape") {
                     closeModal();
                 } else if (event.key === "ArrowRight") {
