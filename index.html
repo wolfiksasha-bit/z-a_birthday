@@ -49,7 +49,7 @@
         /* Главный экран */
         .hero {
             text-align: center;
-            padding: 2rem 1rem 1rem 1rem; /* Уменьшили верхний отступ */
+            padding: 2rem 1rem 1rem 1rem;
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -80,11 +80,11 @@
             transform: rotate(-1deg);
             max-width: 900px;
             width: 100%;
-            margin-bottom: 1.5rem; /* Уменьшили отступ снизу */
+            margin-bottom: 1.5rem;
             position: relative;
         }
 
-                /* Обертка для видео, чтобы оно не вылезало за рамки */
+        /* Обертка для видео, чтобы оно не вылезало за рамки */
         .video-wrapper {
             position: relative;
             padding-bottom: 56.25%; /* Пропорция 16:9 */
@@ -119,7 +119,7 @@
             gap: 1rem;
             flex-wrap: wrap;
             justify-content: center;
-            margin-bottom: 1.5rem; /* Отступ до текста */
+            margin-bottom: 1.5rem;
         }
 
         .btn {
@@ -145,7 +145,7 @@
 
         /* Текстовый блок */
         .story-section {
-            padding: 1rem 1rem 2rem 1rem; /* Уменьшили отступы вокруг */
+            padding: 1rem 1rem 2rem 1rem;
             display: flex;
             justify-content: center;
             position: relative;
@@ -155,9 +155,9 @@
         .paper {
             background-color: var(--paper-bg);
             color: var(--paper-text);
-            max-width: 950px; /* Сделали бумагу шире */
+            max-width: 950px;
             width: 100%;
-            padding: 3rem 4rem; /* Больше пространства внутри */
+            padding: 3rem 4rem;
             box-shadow: inset 0 0 50px rgba(0,0,0,0.1), 0 10px 30px rgba(0,0,0,0.5);
             border-radius: 2px;
             background-image: 
@@ -168,7 +168,7 @@
 
         .paper p {
             margin-bottom: 1.2rem;
-            font-size: 1.15rem; /* Чуть крупнее текст */
+            font-size: 1.15rem;
             text-align: justify;
             line-height: 1.7;
         }
@@ -181,7 +181,7 @@
             padding: 0.5rem 0.5rem 2rem 0.5rem;
             box-shadow: 0 4px 10px rgba(0,0,0,0.3);
             transform: rotate(3deg);
-            max-width: 280px; /* Чуть больше фото */
+            max-width: 280px;
             position: relative;
         }
         
@@ -255,7 +255,7 @@
         }
 
         .polaroid {
-            flex: 0 0 300px; /* Фиксированная ширина для карусели */
+            flex: 0 0 300px;
             background: #fff;
             padding: 0.8rem 0.8rem 2.5rem 0.8rem;
             box-shadow: 0 5px 15px rgba(0,0,0,0.5);
@@ -434,29 +434,29 @@
         <h1>WE WERE HERE</h1>
         <p class="subtitle">Записки безымянного фотографа</p>
         
-       
-                    <div class="main-media-container">
-            <!-- ВСТАВЛЕННЫЙ ПЛЕЕР VIMEO -->
+        <div class="main-media-container">
+            <!-- ПЛЕЕР VIMEO (ID исправлен на 1251046899) -->
             <div class="video-wrapper">
-                <iframe src="https://player.vimeo.com/video/1251049698?title=0&amp;byline=0&amp;portrait=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479" 
+                <iframe src="https://player.vimeo.com/video/1251046899?title=0&amp;byline=0&amp;portrait=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479" 
                         frameborder="0" 
                         allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" 
                         referrerpolicy="strict-origin-when-cross-origin" 
-                        title="1795457021646_3u4u4x">
+                        title="WE WERE HERE">
                 </iframe>
             </div>
             <p class="photo-caption">Последний кадр. Все вместе.</p>
         </div>
-            
 
         <div class="download-section">
-                       <!-- Измени href на ссылку твоего видео на Vimeo -->
+            <!-- Ссылка на Vimeo -->
             <a href="https://vimeo.com/1251046899" target="_blank" class="btn">
                 <span>🎬</span> Смотреть / Скачать на Vimeo
             </a>
+            <!-- Ссылка на архив GitHub Releases -->
             <a href="https://github.com/wolfiksasha-bit/z-a_birthday/releases/download/v1.0/default.zip" download class="btn">
                 <span>📸</span> Скачать фотоархив
             </a>
+            <!-- Ссылка на музыку -->
             <a href="assets/audio/we_were_here.mp3" download class="btn">
                 <span>🎵</span> Скачать песню
             </a>
@@ -493,7 +493,6 @@
                 <button class="carousel-btn prev" onclick="scrollGallery(-1)">&#10094;</button>
                 
                 <div class="gallery-grid" id="galleryGrid">
-                    <!-- Обрати внимание: onclick теперь передает индекс через openModal(this, index) -->
                     <div class="polaroid" onclick="openModal(0)">
                         <img src="assets/images/frame1.jpg" alt="Кадр 1">
                         <p>Металлические сердца</p>
@@ -526,7 +525,8 @@
             <p class="audio-desc">Запись с кассеты, найденной на полу мотеля.</p>
             <audio controls>
                 <source src="assets/audio/we_were_here.mp3" type="audio/mpeg">
-                        </audio>
+                Твой браузер не поддерживает аудио.
+            </audio>
         </section>
 
     </main>
@@ -540,7 +540,6 @@
     <div id="imageModal" class="modal">
         <span class="close" onclick="closeModal()">&times;</span>
         
-        <!-- Стрелки для листания в полноэкранном режиме -->
         <span class="modal-prev" onclick="changeImage(-1)">&#10094;</span>
         <img class="modal-content" id="modalImg">
         <span class="modal-next" onclick="changeImage(1)">&#10095;</span>
@@ -554,7 +553,6 @@
         const galleryGrid = document.getElementById('galleryGrid');
 
         function scrollGallery(direction) {
-            // Прокручиваем на ширину одного фото + отступ (примерно 320px)
             galleryGrid.scrollBy({
                 left: direction * 320,
                 behavior: 'smooth'
@@ -562,7 +560,6 @@
         }
 
         // --- Логика для Модального окна (Лайтбокс) ---
-        // Собираем все картинки из галереи в массив
         const galleryImages = Array.from(document.querySelectorAll('.polaroid img')).map(img => img.src);
         let currentIndex = 0;
 
@@ -572,11 +569,10 @@
             const modalImg = document.getElementById("modalImg");
             
             modal.style.display = "flex";
-            // Даем браузеру долю секунды для отрисовки flex, затем добавляем класс для анимации
             setTimeout(() => modal.classList.add("active"), 10);
             
             modalImg.src = galleryImages[currentIndex];
-            document.body.style.overflow = "hidden"; // Блокируем скролл фона
+            document.body.style.overflow = "hidden";
         }
 
         function closeModal() {
@@ -585,14 +581,13 @@
             
             setTimeout(() => {
                 modal.style.display = "none";
-                document.body.style.overflow = "auto"; // Возвращаем скролл
+                document.body.style.overflow = "auto";
             }, 300);
         }
 
         function changeImage(direction) {
             currentIndex += direction;
 
-            // Зацикливаем карусель
             if (currentIndex < 0) {
                 currentIndex = galleryImages.length - 1;
             } else if (currentIndex >= galleryImages.length) {
@@ -600,7 +595,6 @@
             }
 
             const modalImg = document.getElementById("modalImg");
-            // Простая анимация смены кадра
             modalImg.style.opacity = 0;
             setTimeout(() => {
                 modalImg.src = galleryImages[currentIndex];
@@ -608,7 +602,6 @@
             }, 150); 
         }
 
-        // Закрытие по клику вне картинки
         window.onclick = function(event) {
             const modal = document.getElementById("imageModal");
             if (event.target == modal) {
@@ -616,10 +609,8 @@
             }
         }
 
-        // Управление с клавиатуры (Стрелки влево/вправо и Esc)
         document.addEventListener('keydown', function(event) {
             const modal = document.getElementById("imageModal");
-            // Проверяем, открыто ли модальное окно
             if (modal.style.display === "flex" || modal.classList.contains("active")) {
                 if (event.key === "Escape") {
                     closeModal();
