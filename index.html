@@ -72,22 +72,25 @@
             margin-bottom: 3rem;
         }
 
-        .main-photo-container {
+        /* Контейнер для видео наверху */
+        .main-media-container {
             background: #fff;
             padding: 1rem 1rem 4rem 1rem;
             box-shadow: 0 10px 30px rgba(0,0,0,0.7);
-            transform: rotate(-2deg);
-            max-width: 800px;
+            transform: rotate(-1deg);
+            max-width: 900px;
             width: 100%;
             margin-bottom: 3rem;
             position: relative;
         }
 
-        .main-photo {
+        /* Стили для видео */
+        .main-video {
             width: 100%;
             height: auto;
             display: block;
-            filter: sepia(30%) contrast(110%);
+            background-color: #000;
+            filter: sepia(20%) contrast(110%);
         }
 
         .photo-caption {
@@ -157,6 +160,39 @@
             text-align: justify;
         }
 
+        /* Стили для фото записки внутри текста */
+        .note-photo-container {
+            float: right; /* Обтекание текстом */
+            margin: 0 0 1rem 1.5rem;
+            background: #fff;
+            padding: 0.5rem 0.5rem 2rem 0.5rem;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            transform: rotate(3deg);
+            max-width: 250px;
+            position: relative;
+        }
+        
+        /* Имитация скотча */
+        .note-photo-container::before {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 20px;
+            background: rgba(200, 200, 200, 0.6);
+            border: 1px solid rgba(0,0,0,0.1);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+        }
+
+        .note-photo-container img {
+            width: 100%;
+            height: auto;
+            display: block;
+            filter: grayscale(30%) sepia(20%);
+        }
+
         .handwritten {
             font-family: 'Caveat', cursive;
             font-size: 1.8rem !important;
@@ -164,6 +200,7 @@
             text-align: center;
             transform: rotate(-1deg);
             margin: 2rem 0 !important;
+            clear: both; /* Очистка обтекания, если нужно */
         }
 
         /* Галерея */
@@ -253,25 +290,40 @@
             margin-top: 1rem;
         }
 
-        /* Модальное окно */
+        /* =========================================
+           Модальное окно (Лайтбокс)
+           ========================================= */
         .modal {
-            display: none;
+            display: none; /* Скрыто по умолчанию */
             position: fixed;
-            z-index: 1000;
-            padding-top: 50px;
+            z-index: 9999;
             left: 0;
             top: 0;
-            width: 100%;
-            height: 100%;
-            background-color: rgba(0,0,0,0.9);
+            width: 100vw;
+            height: 100vh;
+            background-color: rgba(0, 0, 0, 0.95); /* Почти непрозрачный черный фон */
+            
+            /* Центрирование картинки */
+            display: none; /* JS переключит на flex */
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
         }
 
         .modal-content {
-            margin: auto;
-            display: block;
-            max-width: 90%;
-            max-height: 85vh;
-            box-shadow: 0 0 50px rgba(255,255,255,0.2);
+            max-width: 95vw;
+            max-height: 90vh;
+            object-fit: contain; /* Сохраняет пропорции, вписывая в экран */
+            box-shadow: 0 0 50px rgba(255, 255, 255, 0.1);
+            border: 5px solid #fff; /* Рамка как у полароида */
+            background: #fff;
+            padding: 10px;
+            transform: scale(0.95);
+            transition: transform 0.3s ease;
+        }
+
+        .modal.active .modal-content {
+            transform: scale(1); /* Легкая анимация увеличения */
         }
 
         .close {
@@ -279,9 +331,11 @@
             top: 20px;
             right: 40px;
             color: #fff;
-            font-size: 40px;
+            font-size: 50px;
             font-weight: bold;
             cursor: pointer;
+            transition: color 0.3s;
+            z-index: 10000;
         }
 
         .close:hover { color: var(--accent-color); }
@@ -292,6 +346,8 @@
             .paper { padding: 1.5rem; }
             .download-section { flex-direction: column; width: 100%; }
             .btn { justify-content: center; }
+            .note-photo-container { float: none; margin: 0 auto 1.5rem auto; max-width: 100%; }
+            .close { top: 10px; right: 20px; font-size: 40px; }
         }
     </style>
 </head>
@@ -304,9 +360,17 @@
         <h1>WE WERE HERE</h1>
         <p class="subtitle">Записки безымянного фотографа</p>
         
-        <div class="main-photo-container">
-            <!-- ВАЖНО: Замени group_photo.jpg на имя твоего главного фото -->
-            <img src="assets/images/group_photo.jpg" alt="Групповое фото" class="main-photo">
+        <!-- ВИДЕО СВЕРХУ -->
+        <div class="main-media-container">
+            <!-- 
+              ВАЖНО: Замени party_video.mp4 на имя твоего видеофайла.
+              Атрибуты: controls - кнопки управления, autoplay - автозапуск, 
+              muted - без звука (иначе браузеры блокируют автоплей), loop - зациклено.
+            -->
+            <video class="main-video" controls autoplay muted loop playsinline>
+                <source src="assets/video/party_video.mp4" type="video/mp4">
+                Твой браузер не поддерживает видео.
+            </video>
             <p class="photo-caption">Последний кадр. Все вместе.</p>
         </div>
 
@@ -315,7 +379,7 @@
             <a href="assets/video/party_video.mp4" download class="btn">
                 <span class="icon">🎬</span> Скачать видео
             </a>
-            <!-- Скачивание фотоархива (загрузи zip-архив с фотками в папку assets/images/) -->
+            <!-- Скачивание фотоархива -->
             <a href="assets/images/photo_archive.zip" download class="btn">
                 <span class="icon">📸</span> Скачать фотоархив
             </a>
@@ -330,6 +394,12 @@
         <!-- ТЕКСТ ИСТОРИИ -->
         <section class="story-section">
             <div class="paper">
+                <!-- ФОТО ЗАПИСКИ В ТЕКСТЕ -->
+                <div class="note-photo-container">
+                    <!-- Замени note.jpg на имя фото с запиской -->
+                    <img src="assets/images/note.jpg" alt="Записка фотографа">
+                </div>
+
                 <p>Я не знаю, как они все здесь оказались. И, честно говоря, не уверен, что хочу знать.</p>
                 
                 <p>В этот вечер я просто шёл мимо.</p>
@@ -383,7 +453,6 @@
             <h2>Саундтрек вечера</h2>
             <p class="audio-desc">Запись с кассеты, найденной на полу мотеля.</p>
             <div class="player-container">
-                <!-- ВАЖНО: Замени we_were_here.mp3 на имя твоего аудиофайла -->
                 <audio controls>
                     <source src="assets/audio/we_were_here.mp3" type="audio/mpeg">
                     Твой браузер не поддерживает аудио.
@@ -412,23 +481,42 @@
         function openModal(src) {
             const modal = document.getElementById("imageModal");
             const modalImg = document.getElementById("modalImg");
-            modal.style.display = "block";
+            
+            // Показываем модалку (используем flex для центрирования)
+            modal.style.display = "flex";
+            modal.classList.add("active");
             modalImg.src = src;
+            
+            // Блокируем прокрутку страницы, пока фото открыто
+            document.body.style.overflow = "hidden"; 
         }
 
         // Функция для закрытия модального окна
         function closeModal() {
             const modal = document.getElementById("imageModal");
-            modal.style.display = "none";
+            modal.classList.remove("active");
+            
+            // Ждем окончания анимации перед скрытием
+            setTimeout(() => {
+                modal.style.display = "none";
+                document.body.style.overflow = "auto"; // Возвращаем прокрутку
+            }, 300);
         }
 
-        // Закрытие по клику вне картинки
+        // Закрытие по клику на фон (вне картинки)
         window.onclick = function(event) {
             const modal = document.getElementById("imageModal");
             if (event.target == modal) {
-                modal.style.display = "none";
+                closeModal();
             }
         }
+        
+        // Закрытие по нажатию на Esc
+        document.addEventListener('keydown', function(event) {
+            if (event.key === "Escape") {
+                closeModal();
+            }
+        });
     </script>
 </body>
 </html>
