@@ -183,9 +183,8 @@
         }
         .paper::-webkit-scrollbar-thumb:hover { background: #b8632a; }
 
-        /* === Абзацные отступы (прямые дети + абзацы внутри кадров) === */
-        .paper > p,
-        .paper .frame-text > p {
+        /* === Основной текст === */
+        .paper > p {
             margin-bottom: 1rem;
             font-size: 1.15rem;
             text-align: justify;
@@ -195,10 +194,20 @@
 
         .paper > p:first-of-type { text-indent: 0; }
 
+        /* === Описания кадров — как цитаты, уменьшенный шрифт === */
+        .paper .frame-text > p {
+            margin-bottom: 0.8rem;
+            font-size: 0.95rem;
+            text-align: justify;
+            line-height: 1.55;
+            text-indent: 1.2em;
+            color: #3d3530;
+        }
+
         .paper .dialog-line,
         .paper .closing { text-indent: 0; }
 
-        /* === Фото в интро: увеличено, тёмное, сепия === */
+        /* === Фото в интро === */
         .note-photo-container {
             float: left;
             margin: 0.3rem 1.5rem 1rem 0;
@@ -268,22 +277,19 @@
             text-indent: 0;
         }
 
-        /* === БЛОК КАДРА: базово (мобилка) — картинка под текстом === */
+        /* === БЛОК КАДРА (базово — мобилка) === */
         .frame-block {
             position: relative;
             margin: 1.5rem 0;
         }
 
-        .frame-text {
-            position: relative;
-            z-index: 1;
-        }
+        .frame-text { position: relative; z-index: 1; }
 
         .frame-title {
             font-family: 'Caveat', cursive;
-            font-size: 2.1rem;
+            font-size: 1.9rem;
             color: var(--handwritten);
-            margin: 0 0 0.8rem;
+            margin: 0 0 0.6rem;
             padding-left: 1.1rem;
             position: relative;
             line-height: 1.2;
@@ -317,7 +323,7 @@
             display: block;
         }
 
-        /* === ДЕСКТОП: интерактивный «выглядывающий» кадр === */
+        /* === ДЕСКТОП: выезжающая картинка + contain === */
         @media (min-width: 769px) {
             .frame-block {
                 overflow: hidden;
@@ -341,6 +347,14 @@
                 transition: transform 0.55s cubic-bezier(0.25, 0.8, 0.25, 1);
                 box-shadow: 4px 0 12px -4px rgba(0,0,0,0.3);
                 cursor: pointer;
+                /* Тёмная подложка под поля contain */
+                background: #1a1817;
+                padding: 6px;
+            }
+
+            /* Картинка вписывается целиком */
+            .frame-peek img {
+                object-fit: contain;
             }
 
             .frame-block:has(.frame-peek:hover) .frame-peek {
@@ -350,7 +364,6 @@
                 opacity: 0;
             }
 
-            /* Fallback для старых браузеров без :has() */
             @supports not selector(:has(*)) {
                 .frame-block:hover .frame-peek { transform: translateX(0); }
                 .frame-block:hover .frame-text { opacity: 0; }
@@ -576,14 +589,15 @@
             h1 { font-size: 2.5rem; }
             .paper-wrap { max-height: 65vh; }
             .paper { padding: 1.5rem 1.2rem; max-height: 65vh; }
-            .paper > p, .paper .frame-text > p { font-size: 1.05rem; }
+            .paper > p { font-size: 1.05rem; }
+            .paper .frame-text > p { font-size: 0.9rem; }
             .note-photo-container {
                 float: none;
                 margin: 0 auto 1.5rem auto;
                 max-width: 85%;
                 transform: rotate(1deg);
             }
-            .frame-title { font-size: 1.8rem; }
+            .frame-title { font-size: 1.7rem; }
             .paper .closing { font-size: 1.45rem; }
             .scene-break { margin: 0.8rem 0; }
             .scroll-hint { font-size: 1rem; padding: 4px 12px; bottom: 8px; }
@@ -903,7 +917,6 @@
     </div>
 
     <script>
-        // --- Карусель с зацикливанием ---
         const galleryGrid = document.getElementById('galleryGrid');
 
         function scrollGallery(direction) {
@@ -920,7 +933,6 @@
             }
         }
 
-        // --- Плашка-подсказка ---
         const paperScroll = document.getElementById('paperScroll');
         const scrollHint = document.getElementById('scrollHint');
 
@@ -932,7 +944,6 @@
             }
         });
 
-        // --- Лайтбокс ---
         const galleryImages = Array.from(document.querySelectorAll('.polaroid img')).map(img => img.src);
         let currentIndex = 0;
 
