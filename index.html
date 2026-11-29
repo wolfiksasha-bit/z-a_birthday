@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>WE WERE HERE | Архив</title>
     <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;700&family=Cinzel:wght@600;700&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+    
     <style>
         :root {
             /* Тёмный фон */
@@ -21,9 +22,6 @@
             --paper-bg: #ece4d3;
             --paper-text: #2b241d;
             --paper-line: rgba(120, 100, 70, 0.08);
-
-            /* Подложки под фото — явно бежевые, чтобы не выглядели белыми на мобиле */
-            --photo-paper: #f2e8d4;
 
             /* Рукописный */
             --handwritten: #5a3f2b;
@@ -68,17 +66,17 @@
         }
 
         h1 {
-    font-family: 'Cinzel', 'Times New Roman', serif;
-    font-weight: 700;
-    font-size: 3.4rem;
-    letter-spacing: 0.14em;
-    color: #f4ede0;
-    text-shadow:
-        0 0 30px rgba(209, 123, 63, 0.4),
-        0 4px 10px rgba(0, 0, 0, 0.55);
-    margin-bottom: -0.4rem;
-    padding-left: 0.14em;
-}
+            font-family: 'Cinzel', 'Times New Roman', serif;
+            font-weight: 700;
+            font-size: 3.4rem;
+            letter-spacing: 0.14em;
+            color: #f4ede0;
+            text-shadow:
+                0 0 30px rgba(209, 123, 63, 0.4),
+                0 4px 10px rgba(0, 0, 0, 0.55);
+            margin-bottom: -0.4rem;
+            padding-left: 0.14em;
+        }
 
         .subtitle {
             font-family: 'Caveat', cursive;
@@ -88,7 +86,7 @@
         }
 
         .main-media-container {
-            background: var(--photo-paper);
+            background: #fbf7ef;
             padding: 1rem 1rem 3.5rem 1rem;
             box-shadow: 0 12px 35px var(--shadow-dark);
             transform: rotate(-1deg);
@@ -247,7 +245,7 @@
         .note-photo-container {
             float: left;
             margin: 0.3rem 1.5rem 1rem 0;
-            background: var(--photo-paper);
+            background: #fdfaf4;
             padding: 0.6rem 0.6rem 2.5rem 0.6rem;
             box-shadow: 0 4px 14px var(--shadow-warm);
             transform: rotate(-2deg);
@@ -382,12 +380,9 @@
                 z-index: 2;
                 transform: translateX(calc(-100% + 40px));
                 transition: transform 0.55s cubic-bezier(0.25, 0.8, 0.25, 1);
-                box-shadow: 4px 0 14px -4px rgba(0,0,0,0.35);
+                box-shadow: 4px 0 14px -4px rgba(0,0,0,0.4);
                 cursor: pointer;
-                /* Полупрозрачная «морозная» подложка цвета бумаги */
-                background: rgba(236, 228, 211, 0.72);
-                -webkit-backdrop-filter: blur(10px) saturate(120%);
-                backdrop-filter: blur(10px) saturate(120%);
+                background: var(--bg-deep);
                 padding: 6px;
             }
 
@@ -521,6 +516,8 @@
 
         .polaroid {
             flex: 0 0 300px;
+            background: #fdfaf4;
+            padding: 0.8rem;
             box-shadow: 0 6px 18px var(--shadow-warm);
             transition: transform 0.3s, box-shadow 0.3s;
             cursor: pointer;
@@ -598,11 +595,13 @@
 
         .modal.active { opacity: 1; }
 
-        /* Без подложки и рамки — фото «парит» на тёмном фоне */
         .modal-content {
             max-width: 85vw;
             max-height: 85vh;
             object-fit: contain;
+            border: 5px solid #fdfaf4;
+            background: #fdfaf4;
+            padding: 10px;
             transform: scale(0.95);
             transition: transform 0.3s ease, opacity 0.18s ease;
         }
@@ -641,11 +640,10 @@
 
         @media (max-width: 768px) {
             body { font-size: 16px; }
-h1 {
-    font-size: 2.2rem;
-    letter-spacing: 0.1em;
-    padding-left: 0.1em;
-}
+            h1 {
+                font-size: 2.2rem;
+                letter-spacing: 0.1em;
+                padding-left: 0.1em;
             }
             .subtitle { font-size: 1.7rem; }
             .paper-wrap { max-height: 65vh; }
