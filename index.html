@@ -3,10 +3,432 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Мой сайт</title>
+    <title>WE WERE HERE | Архив</title>
+    <!-- Подключаем шрифты для атмосферы (пишущая машинка и рукописный) -->
+    <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Caveat:wght@400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* =========================================
+           CSS (Стили)
+           ========================================= */
+        :root {
+            --bg-color: #1a1817;
+            --text-color: #d4d0c8;
+            --accent-color: #d97736; /* Цвет костра */
+            --paper-bg: #e6e1d5;
+            --paper-text: #2c2a28;
+            --handwritten: #4a3b32;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'Courier Prime', monospace;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Эффект старой пленки / виньетки */
+        .vignette {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, transparent 40%, rgba(0,0,0,0.8) 100%);
+            pointer-events: none;
+            z-index: 100;
+        }
+
+        /* Главный экран */
+        .hero {
+            text-align: center;
+            padding: 4rem 1rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            z-index: 10;
+        }
+
+        h1 {
+            font-size: 4rem;
+            letter-spacing: 5px;
+            color: #fff;
+            text-shadow: 0 0 10px rgba(217, 119, 54, 0.5);
+            margin-bottom: 0.5rem;
+        }
+
+        .subtitle {
+            font-family: 'Caveat', cursive;
+            font-size: 2rem;
+            color: var(--accent-color);
+            margin-bottom: 3rem;
+        }
+
+        .main-photo-container {
+            background: #fff;
+            padding: 1rem 1rem 4rem 1rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.7);
+            transform: rotate(-2deg);
+            max-width: 800px;
+            width: 100%;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .main-photo {
+            width: 100%;
+            height: auto;
+            display: block;
+            filter: sepia(30%) contrast(110%);
+        }
+
+        .photo-caption {
+            font-family: 'Caveat', cursive;
+            color: var(--paper-text);
+            font-size: 1.5rem;
+            position: absolute;
+            bottom: 0.5rem;
+            left: 0;
+            width: 100%;
+            text-align: center;
+        }
+
+        /* Кнопки скачивания */
+        .download-section {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .btn {
+            background: #2c2a28;
+            color: var(--text-color);
+            text-decoration: none;
+            padding: 12px 24px;
+            border: 2px solid var(--accent-color);
+            border-radius: 4px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn:hover {
+            background: var(--accent-color);
+            color: #fff;
+            box-shadow: 0 0 15px rgba(217, 119, 54, 0.6);
+        }
+
+        /* Текстовый блок */
+        .story-section {
+            padding: 4rem 1rem;
+            display: flex;
+            justify-content: center;
+            position: relative;
+            z-index: 10;
+        }
+
+        .paper {
+            background-color: var(--paper-bg);
+            color: var(--paper-text);
+            max-width: 700px;
+            padding: 3rem;
+            box-shadow: inset 0 0 50px rgba(0,0,0,0.1), 0 10px 30px rgba(0,0,0,0.5);
+            border-radius: 2px;
+            background-image: 
+                linear-gradient(rgba(255,255,255,0.2) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.2) 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+
+        .paper p {
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+            text-align: justify;
+        }
+
+        .handwritten {
+            font-family: 'Caveat', cursive;
+            font-size: 1.8rem !important;
+            color: var(--handwritten);
+            text-align: center;
+            transform: rotate(-1deg);
+            margin: 2rem 0 !important;
+        }
+
+        /* Галерея */
+        .gallery-section {
+            padding: 4rem 1rem;
+            text-align: center;
+            position: relative;
+            z-index: 10;
+        }
+
+        .gallery-section h2, .audio-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: var(--accent-color);
+            text-transform: uppercase;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .polaroid {
+            background: #fff;
+            padding: 1rem 1rem 3rem 1rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+            transition: transform 0.3s;
+            cursor: pointer;
+        }
+
+        .polaroid:nth-child(even) { transform: rotate(2deg); }
+        .polaroid:nth-child(odd) { transform: rotate(-2deg); }
+        .polaroid:hover { transform: scale(1.05) rotate(0deg); z-index: 10; }
+
+        .polaroid img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            filter: grayscale(20%) sepia(20%);
+        }
+
+        .polaroid p {
+            color: var(--paper-text);
+            font-family: 'Caveat', cursive;
+            font-size: 1.4rem;
+            margin-top: 1rem;
+        }
+
+        /* Аудио */
+        .audio-section {
+            padding: 4rem 1rem;
+            text-align: center;
+            background: rgba(0,0,0,0.3);
+            position: relative;
+            z-index: 10;
+        }
+
+        .audio-desc {
+            font-family: 'Caveat', cursive;
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            color: #888;
+        }
+
+        audio {
+            width: 100%;
+            max-width: 500px;
+            filter: sepia(50%) contrast(120%) hue-rotate(10deg);
+        }
+
+        /* Подвал */
+        footer {
+            text-align: center;
+            padding: 4rem 1rem;
+            border-top: 1px solid #333;
+            font-size: 1.2rem;
+            position: relative;
+            z-index: 10;
+        }
+
+        footer .small {
+            font-size: 0.9rem;
+            color: #666;
+            margin-top: 1rem;
+        }
+
+        /* Модальное окно */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            padding-top: 50px;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.9);
+        }
+
+        .modal-content {
+            margin: auto;
+            display: block;
+            max-width: 90%;
+            max-height: 85vh;
+            box-shadow: 0 0 50px rgba(255,255,255,0.2);
+        }
+
+        .close {
+            position: absolute;
+            top: 20px;
+            right: 40px;
+            color: #fff;
+            font-size: 40px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .close:hover { color: var(--accent-color); }
+
+        /* Адаптив для телефонов */
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5rem; }
+            .paper { padding: 1.5rem; }
+            .download-section { flex-direction: column; width: 100%; }
+            .btn { justify-content: center; }
+        }
+    </style>
 </head>
 <body>
-    <h1>Привет! Это мой сайт.</h1>
-    <p>Он работает на GitHub Pages.</p>
+
+    <!-- Эффект старой пленки / виньетки -->
+    <div class="vignette"></div>
+
+    <header class="hero">
+        <h1>WE WERE HERE</h1>
+        <p class="subtitle">Записки безымянного фотографа</p>
+        
+        <div class="main-photo-container">
+            <!-- ВАЖНО: Замени group_photo.jpg на имя твоего главного фото -->
+            <img src="assets/images/group_photo.jpg" alt="Групповое фото" class="main-photo">
+            <p class="photo-caption">Последний кадр. Все вместе.</p>
+        </div>
+
+        <div class="download-section">
+            <!-- Скачивание видео -->
+            <a href="assets/video/party_video.mp4" download class="btn">
+                <span class="icon">🎬</span> Скачать видео
+            </a>
+            <!-- Скачивание фотоархива (загрузи zip-архив с фотками в папку assets/images/) -->
+            <a href="assets/images/photo_archive.zip" download class="btn">
+                <span class="icon">📸</span> Скачать фотоархив
+            </a>
+            <!-- Скачивание песни -->
+            <a href="assets/audio/we_were_here.mp3" download class="btn">
+                <span class="icon">🎵</span> Скачать песню
+            </a>
+        </div>
+    </header>
+
+    <main>
+        <!-- ТЕКСТ ИСТОРИИ -->
+        <section class="story-section">
+            <div class="paper">
+                <p>Я не знаю, как они все здесь оказались. И, честно говоря, не уверен, что хочу знать.</p>
+                
+                <p>В этот вечер я просто шёл мимо.</p>
+                
+                <p>При мне был мой старый «Никон» с треснувшим объективом — едва ли не единственное, что осталось от прошлой жизни. Обычно я фотографирую руины. Заброшенные дома. Иногда — ходячих, если те не успевают добраться до меня раньше, чем я нажму на кнопку.</p>
+                
+                <p>Я давно привык не задерживаться в одном месте. Увидел что-то интересное — снял. Почуял опасность — ушёл. Никаких лишних знакомств и привязанностей. В нашем мире это чертовски хорошее правило.</p>
+                
+                <p>Но в этот вечер я услышал музыку...</p>
+                
+                <p class="handwritten">«Любопытство, как обычно, оказалось сильнее здравого смысла. Когда-нибудь это загонит меня в могилу».</p>
+                
+                <p>Так я и оказался посреди одного из самых странных вечеров в своей жизни. Поначалу я снимал преимущественно отдельных гостей. Подарки, объятия, случайные улыбки. Но чем дольше продолжался вечер, тем сложнее становилось выбирать, на кого направить объектив.</p>
+
+                <p>В мире, где каждое прикосновение может оказаться последним, они позволяли себе обнимать друг друга. В мире, где завтрашний день никогда не гарантирован, они кружились под старую музыку, наступали друг другу на ноги и смеялись так, словно времени впереди ещё целая вечность.</p>
+
+                <p>Разные. Слишком шумные. Слишком упрямые. Местами невыносимые. Опасные. Со шрамами и непростым прошлым. Но в тот вечер — просто счастливые.</p>
+            </div>
+        </section>
+
+        <!-- ГАЛЕРЕЯ КАДРОВ -->
+        <section class="gallery-section">
+            <h2>Пленка / Кадры</h2>
+            <div class="gallery-grid">
+                <!-- ВАЖНО: Замени имена файлов (frame1.jpg и т.д.) на свои -->
+                <div class="polaroid">
+                    <img src="assets/images/frame1.jpg" alt="Кадр 1" onclick="openModal(this.src)">
+                    <p>Металлические сердца</p>
+                </div>
+                <div class="polaroid">
+                    <img src="assets/images/frame2.jpg" alt="Кадр 2" onclick="openModal(this.src)">
+                    <p>Плюшевый мишка</p>
+                </div>
+                <div class="polaroid">
+                    <img src="assets/images/frame3.jpg" alt="Кадр 3" onclick="openModal(this.src)">
+                    <p>Сделка в церкви</p>
+                </div>
+                <div class="polaroid">
+                    <img src="assets/images/frame4.jpg" alt="Кадр 4" onclick="openModal(this.src)">
+                    <p>Королева цирка</p>
+                </div>
+                <div class="polaroid">
+                    <img src="assets/images/frame5.jpg" alt="Кадр 5" onclick="openModal(this.src)">
+                    <p>Торт как механизм</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ПЕСНЯ -->
+        <section class="audio-section">
+            <h2>Саундтрек вечера</h2>
+            <p class="audio-desc">Запись с кассеты, найденной на полу мотеля.</p>
+            <div class="player-container">
+                <!-- ВАЖНО: Замени we_were_here.mp3 на имя твоего аудиофайла -->
+                <audio controls>
+                    <source src="assets/audio/we_were_here.mp3" type="audio/mpeg">
+                    Твой браузер не поддерживает аудио.
+                </audio>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>С днём рождения. Тем, кто выжил.</p>
+        <p class="small">Архив оцифрован и сохранён. Мы были здесь.</p>
+    </footer>
+
+    <!-- Модальное окно для просмотра фото -->
+    <div id="imageModal" class="modal">
+        <span class="close" onclick="closeModal()">&times;</span>
+        <img class="modal-content" id="modalImg">
+    </div>
+
+    <!-- =========================================
+         JAVASCRIPT (Логика)
+         ========================================= -->
+    <script>
+        // Функция для открытия модального окна с фото
+        function openModal(src) {
+            const modal = document.getElementById("imageModal");
+            const modalImg = document.getElementById("modalImg");
+            modal.style.display = "block";
+            modalImg.src = src;
+        }
+
+        // Функция для закрытия модального окна
+        function closeModal() {
+            const modal = document.getElementById("imageModal");
+            modal.style.display = "none";
+        }
+
+        // Закрытие по клику вне картинки
+        window.onclick = function(event) {
+            const modal = document.getElementById("imageModal");
+            if (event.target == modal) {
+                modal.style.display = "none";
+            }
+        }
+    </script>
 </body>
 </html>
