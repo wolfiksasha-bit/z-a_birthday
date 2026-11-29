@@ -84,12 +84,22 @@
             position: relative;
         }
 
-        .main-video {
+                /* Обертка для видео, чтобы оно не вылезало за рамки */
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%; /* Пропорция 16:9 */
+            height: 0;
+            overflow: hidden;
+            background: #000;
+        }
+
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
             width: 100%;
-            height: auto;
-            display: block;
-            background-color: #000;
-            filter: sepia(20%) contrast(110%);
+            height: 100%;
+            border: none;
         }
 
         .photo-caption {
@@ -442,8 +452,9 @@
         </div>
 
         <div class="download-section">
-            <a href="assets/video/party_video.mp4" download class="btn">
-                <span>🎬</span> Скачать видео
+                       <!-- Измени href на ссылку твоего видео на Vimeo -->
+            <a href="https://vimeo.com/1251046899" target="_blank" class="btn">
+                <span>🎬</span> Смотреть / Скачать на Vimeo
             </a>
             <a href="assets/images/photo_archive.zip" download class="btn">
                 <span>📸</span> Скачать фотоархив
