@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>WE WERE HERE | Архив</title>
-    <!-- Подключаем шрифты для атмосферы (пишущая машинка и рукописный) -->
+    <!-- Подключаем шрифты для атмосферы -->
     <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Caveat:wght@400;700&display=swap" rel="stylesheet">
     
     <style>
@@ -14,7 +14,7 @@
         :root {
             --bg-color: #1a1817;
             --text-color: #d4d0c8;
-            --accent-color: #d97736; /* Цвет костра */
+            --accent-color: #d97736;
             --paper-bg: #e6e1d5;
             --paper-text: #2c2a28;
             --handwritten: #4a3b32;
@@ -49,7 +49,7 @@
         /* Главный экран */
         .hero {
             text-align: center;
-            padding: 4rem 1rem;
+            padding: 2rem 1rem 1rem 1rem; /* Уменьшили верхний отступ */
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -62,29 +62,28 @@
             letter-spacing: 5px;
             color: #fff;
             text-shadow: 0 0 10px rgba(217, 119, 54, 0.5);
-            margin-bottom: 0.5rem;
+            margin-bottom: 0.2rem;
         }
 
         .subtitle {
             font-family: 'Caveat', cursive;
             font-size: 2rem;
             color: var(--accent-color);
-            margin-bottom: 3rem;
+            margin-bottom: 1.5rem;
         }
 
-        /* Контейнер для видео наверху */
+        /* Контейнер для видео */
         .main-media-container {
             background: #fff;
-            padding: 1rem 1rem 4rem 1rem;
+            padding: 1rem 1rem 3.5rem 1rem;
             box-shadow: 0 10px 30px rgba(0,0,0,0.7);
             transform: rotate(-1deg);
             max-width: 900px;
             width: 100%;
-            margin-bottom: 3rem;
+            margin-bottom: 1.5rem; /* Уменьшили отступ снизу */
             position: relative;
         }
 
-        /* Стили для видео */
         .main-video {
             width: 100%;
             height: auto;
@@ -98,7 +97,7 @@
             color: var(--paper-text);
             font-size: 1.5rem;
             position: absolute;
-            bottom: 0.5rem;
+            bottom: 0.2rem;
             left: 0;
             width: 100%;
             text-align: center;
@@ -110,20 +109,22 @@
             gap: 1rem;
             flex-wrap: wrap;
             justify-content: center;
+            margin-bottom: 1.5rem; /* Отступ до текста */
         }
 
         .btn {
             background: #2c2a28;
             color: var(--text-color);
             text-decoration: none;
-            padding: 12px 24px;
+            padding: 10px 20px;
             border: 2px solid var(--accent-color);
             border-radius: 4px;
             font-weight: bold;
             transition: all 0.3s ease;
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 8px;
+            font-size: 0.95rem;
         }
 
         .btn:hover {
@@ -134,7 +135,7 @@
 
         /* Текстовый блок */
         .story-section {
-            padding: 4rem 1rem;
+            padding: 1rem 1rem 2rem 1rem; /* Уменьшили отступы вокруг */
             display: flex;
             justify-content: center;
             position: relative;
@@ -144,8 +145,9 @@
         .paper {
             background-color: var(--paper-bg);
             color: var(--paper-text);
-            max-width: 700px;
-            padding: 3rem;
+            max-width: 950px; /* Сделали бумагу шире */
+            width: 100%;
+            padding: 3rem 4rem; /* Больше пространства внутри */
             box-shadow: inset 0 0 50px rgba(0,0,0,0.1), 0 10px 30px rgba(0,0,0,0.5);
             border-radius: 2px;
             background-image: 
@@ -155,32 +157,32 @@
         }
 
         .paper p {
-            margin-bottom: 1.5rem;
-            font-size: 1.1rem;
+            margin-bottom: 1.2rem;
+            font-size: 1.15rem; /* Чуть крупнее текст */
             text-align: justify;
+            line-height: 1.7;
         }
 
-        /* Стили для фото записки внутри текста */
+        /* Фото записки внутри текста */
         .note-photo-container {
-            float: right; /* Обтекание текстом */
+            float: right;
             margin: 0 0 1rem 1.5rem;
             background: #fff;
             padding: 0.5rem 0.5rem 2rem 0.5rem;
             box-shadow: 0 4px 10px rgba(0,0,0,0.3);
             transform: rotate(3deg);
-            max-width: 250px;
+            max-width: 280px; /* Чуть больше фото */
             position: relative;
         }
         
-        /* Имитация скотча */
         .note-photo-container::before {
             content: '';
             position: absolute;
             top: -10px;
             left: 50%;
             transform: translateX(-50%);
-            width: 60px;
-            height: 20px;
+            width: 70px;
+            height: 22px;
             background: rgba(200, 200, 200, 0.6);
             border: 1px solid rgba(0,0,0,0.1);
             box-shadow: 0 1px 3px rgba(0,0,0,0.2);
@@ -199,48 +201,66 @@
             color: var(--handwritten);
             text-align: center;
             transform: rotate(-1deg);
-            margin: 2rem 0 !important;
-            clear: both; /* Очистка обтекания, если нужно */
+            margin: 1.5rem 0 !important;
+            clear: both;
         }
 
-        /* Галерея */
+        /* =========================================
+           КАРУСЕЛЬ (Галерея)
+           ========================================= */
         .gallery-section {
-            padding: 4rem 1rem;
+            padding: 1rem 1rem 2rem 1rem;
             text-align: center;
             position: relative;
             z-index: 10;
         }
 
         .gallery-section h2, .audio-section h2 {
-            font-size: 2.5rem;
-            margin-bottom: 3rem;
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
             color: var(--accent-color);
             text-transform: uppercase;
         }
 
-        .gallery-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 2rem;
-            max-width: 1200px;
+        .carousel-wrapper {
+            position: relative;
+            max-width: 1000px;
             margin: 0 auto;
+            display: flex;
+            align-items: center;
+        }
+
+        .gallery-grid {
+            display: flex;
+            overflow-x: auto;
+            scroll-behavior: smooth;
+            gap: 1.5rem;
+            padding: 1rem;
+            scrollbar-width: none; /* Скрываем скроллбар Firefox */
+            width: 100%;
+        }
+
+        .gallery-grid::-webkit-scrollbar {
+            display: none; /* Скрываем скроллбар Chrome/Safari */
         }
 
         .polaroid {
+            flex: 0 0 300px; /* Фиксированная ширина для карусели */
             background: #fff;
-            padding: 1rem 1rem 3rem 1rem;
+            padding: 0.8rem 0.8rem 2.5rem 0.8rem;
             box-shadow: 0 5px 15px rgba(0,0,0,0.5);
             transition: transform 0.3s;
             cursor: pointer;
+            position: relative;
         }
 
-        .polaroid:nth-child(even) { transform: rotate(2deg); }
-        .polaroid:nth-child(odd) { transform: rotate(-2deg); }
-        .polaroid:hover { transform: scale(1.05) rotate(0deg); z-index: 10; }
+        .polaroid:nth-child(even) { transform: rotate(1.5deg); }
+        .polaroid:nth-child(odd) { transform: rotate(-1.5deg); }
+        .polaroid:hover { transform: scale(1.02) rotate(0deg); z-index: 10; }
 
         .polaroid img {
             width: 100%;
-            height: 250px;
+            height: 200px;
             object-fit: cover;
             filter: grayscale(20%) sepia(20%);
         }
@@ -248,13 +268,36 @@
         .polaroid p {
             color: var(--paper-text);
             font-family: 'Caveat', cursive;
-            font-size: 1.4rem;
-            margin-top: 1rem;
+            font-size: 1.3rem;
+            margin-top: 0.8rem;
+            position: absolute;
+            bottom: 0.2rem;
+            left: 0;
+            width: 100%;
+            text-align: center;
         }
+
+        /* Кнопки-стрелки карусели */
+        .carousel-btn {
+            background: rgba(217, 119, 54, 0.8);
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 10px 15px;
+            border-radius: 50%;
+            position: absolute;
+            z-index: 20;
+            transition: background 0.3s;
+        }
+
+        .carousel-btn:hover { background: var(--accent-color); }
+        .carousel-btn.prev { left: -20px; }
+        .carousel-btn.next { right: -20px; }
 
         /* Аудио */
         .audio-section {
-            padding: 4rem 1rem;
+            padding: 1rem 1rem 3rem 1rem;
             text-align: center;
             background: rgba(0,0,0,0.3);
             position: relative;
@@ -263,8 +306,8 @@
 
         .audio-desc {
             font-family: 'Caveat', cursive;
-            font-size: 1.5rem;
-            margin-bottom: 2rem;
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
             color: #888;
         }
 
@@ -277,45 +320,41 @@
         /* Подвал */
         footer {
             text-align: center;
-            padding: 4rem 1rem;
+            padding: 2rem 1rem;
             border-top: 1px solid #333;
-            font-size: 1.2rem;
+            font-size: 1.1rem;
             position: relative;
             z-index: 10;
         }
 
         footer .small {
-            font-size: 0.9rem;
+            font-size: 0.85rem;
             color: #666;
-            margin-top: 1rem;
+            margin-top: 0.5rem;
         }
 
         /* =========================================
-           Модальное окно (Лайтбокс)
+           Модальное окно (Лайтбокс с каруселью)
            ========================================= */
         .modal {
-            display: none; /* Скрыто по умолчанию */
+            display: none; 
             position: fixed;
             z-index: 9999;
             left: 0;
             top: 0;
             width: 100vw;
             height: 100vh;
-            background-color: rgba(0, 0, 0, 0.95); /* Почти непрозрачный черный фон */
-            
-            /* Центрирование картинки */
-            display: none; /* JS переключит на flex */
+            background-color: rgba(0, 0, 0, 0.95);
             align-items: center;
             justify-content: center;
             flex-direction: column;
         }
 
         .modal-content {
-            max-width: 95vw;
-            max-height: 90vh;
-            object-fit: contain; /* Сохраняет пропорции, вписывая в экран */
-            box-shadow: 0 0 50px rgba(255, 255, 255, 0.1);
-            border: 5px solid #fff; /* Рамка как у полароида */
+            max-width: 85vw;
+            max-height: 85vh;
+            object-fit: contain;
+            border: 5px solid #fff;
             background: #fff;
             padding: 10px;
             transform: scale(0.95);
@@ -323,7 +362,7 @@
         }
 
         .modal.active .modal-content {
-            transform: scale(1); /* Легкая анимация увеличения */
+            transform: scale(1);
         }
 
         .close {
@@ -340,124 +379,136 @@
 
         .close:hover { color: var(--accent-color); }
 
-        /* Адаптив для телефонов */
+        /* Стрелки в модальном окне */
+        .modal-prev, .modal-next {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            color: white;
+            font-size: 3rem;
+            cursor: pointer;
+            padding: 20px;
+            user-select: none;
+            transition: color 0.3s;
+            z-index: 10000;
+        }
+
+        .modal-prev { left: 20px; }
+        .modal-next { right: 20px; }
+        
+        .modal-prev:hover, .modal-next:hover { color: var(--accent-color); }
+
+        /* Адаптив */
         @media (max-width: 768px) {
             h1 { font-size: 2.5rem; }
             .paper { padding: 1.5rem; }
+            .note-photo-container { float: none; margin: 0 auto 1rem auto; max-width: 100%; }
             .download-section { flex-direction: column; width: 100%; }
             .btn { justify-content: center; }
-            .note-photo-container { float: none; margin: 0 auto 1.5rem auto; max-width: 100%; }
-            .close { top: 10px; right: 20px; font-size: 40px; }
+            
+            /* На телефонах стрелки карусели можно скрыть, чтобы не мешали свайпу */
+            .carousel-btn { display: none; }
+            .gallery-grid { padding: 1rem 0; }
+            
+            .modal-prev, .modal-next { font-size: 2rem; padding: 10px; }
+            .modal-prev { left: 5px; }
+            .modal-next { right: 5px; }
         }
     </style>
 </head>
 <body>
 
-    <!-- Эффект старой пленки / виньетки -->
     <div class="vignette"></div>
 
     <header class="hero">
         <h1>WE WERE HERE</h1>
         <p class="subtitle">Записки безымянного фотографа</p>
         
-        <!-- ВИДЕО СВЕРХУ -->
         <div class="main-media-container">
-            <!-- 
-              ВАЖНО: Замени party_video.mp4 на имя твоего видеофайла.
-              Атрибуты: controls - кнопки управления, autoplay - автозапуск, 
-              muted - без звука (иначе браузеры блокируют автоплей), loop - зациклено.
-            -->
+            <!-- ВИДЕО (автоплей без звука, с кнопками управления) -->
             <video class="main-video" controls autoplay muted loop playsinline>
                 <source src="assets/video/party_video.mp4" type="video/mp4">
-                Твой браузер не поддерживает видео.
             </video>
             <p class="photo-caption">Последний кадр. Все вместе.</p>
         </div>
 
         <div class="download-section">
-            <!-- Скачивание видео -->
             <a href="assets/video/party_video.mp4" download class="btn">
-                <span class="icon">🎬</span> Скачать видео
+                <span>🎬</span> Скачать видео
             </a>
-            <!-- Скачивание фотоархива -->
             <a href="assets/images/photo_archive.zip" download class="btn">
-                <span class="icon">📸</span> Скачать фотоархив
+                <span>📸</span> Скачать фотоархив
             </a>
-            <!-- Скачивание песни -->
             <a href="assets/audio/we_were_here.mp3" download class="btn">
-                <span class="icon">🎵</span> Скачать песню
+                <span>🎵</span> Скачать песню
             </a>
         </div>
     </header>
 
     <main>
-        <!-- ТЕКСТ ИСТОРИИ -->
+        <!-- ТЕКСТ С ФОТО ЗАПИСКИ -->
         <section class="story-section">
             <div class="paper">
-                <!-- ФОТО ЗАПИСКИ В ТЕКСТЕ -->
                 <div class="note-photo-container">
-                    <!-- Замени note.jpg на имя фото с запиской -->
                     <img src="assets/images/note.jpg" alt="Записка фотографа">
                 </div>
 
                 <p>Я не знаю, как они все здесь оказались. И, честно говоря, не уверен, что хочу знать.</p>
-                
                 <p>В этот вечер я просто шёл мимо.</p>
-                
                 <p>При мне был мой старый «Никон» с треснувшим объективом — едва ли не единственное, что осталось от прошлой жизни. Обычно я фотографирую руины. Заброшенные дома. Иногда — ходячих, если те не успевают добраться до меня раньше, чем я нажму на кнопку.</p>
-                
                 <p>Я давно привык не задерживаться в одном месте. Увидел что-то интересное — снял. Почуял опасность — ушёл. Никаких лишних знакомств и привязанностей. В нашем мире это чертовски хорошее правило.</p>
-                
                 <p>Но в этот вечер я услышал музыку...</p>
                 
                 <p class="handwritten">«Любопытство, как обычно, оказалось сильнее здравого смысла. Когда-нибудь это загонит меня в могилу».</p>
                 
                 <p>Так я и оказался посреди одного из самых странных вечеров в своей жизни. Поначалу я снимал преимущественно отдельных гостей. Подарки, объятия, случайные улыбки. Но чем дольше продолжался вечер, тем сложнее становилось выбирать, на кого направить объектив.</p>
-
                 <p>В мире, где каждое прикосновение может оказаться последним, они позволяли себе обнимать друг друга. В мире, где завтрашний день никогда не гарантирован, они кружились под старую музыку, наступали друг другу на ноги и смеялись так, словно времени впереди ещё целая вечность.</p>
-
                 <p>Разные. Слишком шумные. Слишком упрямые. Местами невыносимые. Опасные. Со шрамами и непростым прошлым. Но в тот вечер — просто счастливые.</p>
             </div>
         </section>
 
-        <!-- ГАЛЕРЕЯ КАДРОВ -->
+        <!-- КАРУСЕЛЬ -->
         <section class="gallery-section">
             <h2>Пленка / Кадры</h2>
-            <div class="gallery-grid">
-                <!-- ВАЖНО: Замени имена файлов (frame1.jpg и т.д.) на свои -->
-                <div class="polaroid">
-                    <img src="assets/images/frame1.jpg" alt="Кадр 1" onclick="openModal(this.src)">
-                    <p>Металлические сердца</p>
+            
+            <div class="carousel-wrapper">
+                <button class="carousel-btn prev" onclick="scrollGallery(-1)">&#10094;</button>
+                
+                <div class="gallery-grid" id="galleryGrid">
+                    <!-- Обрати внимание: onclick теперь передает индекс через openModal(this, index) -->
+                    <div class="polaroid" onclick="openModal(0)">
+                        <img src="assets/images/frame1.jpg" alt="Кадр 1">
+                        <p>Металлические сердца</p>
+                    </div>
+                    <div class="polaroid" onclick="openModal(1)">
+                        <img src="assets/images/frame2.jpg" alt="Кадр 2">
+                        <p>Плюшевый мишка</p>
+                    </div>
+                    <div class="polaroid" onclick="openModal(2)">
+                        <img src="assets/images/frame3.jpg" alt="Кадр 3">
+                        <p>Сделка в церкви</p>
+                    </div>
+                    <div class="polaroid" onclick="openModal(3)">
+                        <img src="assets/images/frame4.jpg" alt="Кадр 4">
+                        <p>Королева цирка</p>
+                    </div>
+                    <div class="polaroid" onclick="openModal(4)">
+                        <img src="assets/images/frame5.jpg" alt="Кадр 5">
+                        <p>Торт как механизм</p>
+                    </div>
                 </div>
-                <div class="polaroid">
-                    <img src="assets/images/frame2.jpg" alt="Кадр 2" onclick="openModal(this.src)">
-                    <p>Плюшевый мишка</p>
-                </div>
-                <div class="polaroid">
-                    <img src="assets/images/frame3.jpg" alt="Кадр 3" onclick="openModal(this.src)">
-                    <p>Сделка в церкви</p>
-                </div>
-                <div class="polaroid">
-                    <img src="assets/images/frame4.jpg" alt="Кадр 4" onclick="openModal(this.src)">
-                    <p>Королева цирка</p>
-                </div>
-                <div class="polaroid">
-                    <img src="assets/images/frame5.jpg" alt="Кадр 5" onclick="openModal(this.src)">
-                    <p>Торт как механизм</p>
-                </div>
+
+                <button class="carousel-btn next" onclick="scrollGallery(1)">&#10095;</button>
             </div>
         </section>
 
-        <!-- ПЕСНЯ -->
+        <!-- АУДИО -->
         <section class="audio-section">
             <h2>Саундтрек вечера</h2>
             <p class="audio-desc">Запись с кассеты, найденной на полу мотеля.</p>
-            <div class="player-container">
-                <audio controls>
-                    <source src="assets/audio/we_were_here.mp3" type="audio/mpeg">
-                    Твой браузер не поддерживает аудио.
-                </audio>
-            </div>
+            <audio controls>
+                <source src="assets/audio/we_were_here.mp3" type="audio/mpeg">
+            </audio>
         </section>
 
     </main>
@@ -467,54 +518,98 @@
         <p class="small">Архив оцифрован и сохранён. Мы были здесь.</p>
     </footer>
 
-    <!-- Модальное окно для просмотра фото -->
+    <!-- МОДАЛЬНОЕ ОКНО (Лайтбокс) -->
     <div id="imageModal" class="modal">
         <span class="close" onclick="closeModal()">&times;</span>
+        
+        <!-- Стрелки для листания в полноэкранном режиме -->
+        <span class="modal-prev" onclick="changeImage(-1)">&#10094;</span>
         <img class="modal-content" id="modalImg">
+        <span class="modal-next" onclick="changeImage(1)">&#10095;</span>
     </div>
 
     <!-- =========================================
-         JAVASCRIPT (Логика)
+         JAVASCRIPT
          ========================================= -->
     <script>
-        // Функция для открытия модального окна с фото
-        function openModal(src) {
+        // --- Логика для листания галереи (Карусель) ---
+        const galleryGrid = document.getElementById('galleryGrid');
+
+        function scrollGallery(direction) {
+            // Прокручиваем на ширину одного фото + отступ (примерно 320px)
+            galleryGrid.scrollBy({
+                left: direction * 320,
+                behavior: 'smooth'
+            });
+        }
+
+        // --- Логика для Модального окна (Лайтбокс) ---
+        // Собираем все картинки из галереи в массив
+        const galleryImages = Array.from(document.querySelectorAll('.polaroid img')).map(img => img.src);
+        let currentIndex = 0;
+
+        function openModal(index) {
+            currentIndex = index;
             const modal = document.getElementById("imageModal");
             const modalImg = document.getElementById("modalImg");
             
-            // Показываем модалку (используем flex для центрирования)
             modal.style.display = "flex";
-            modal.classList.add("active");
-            modalImg.src = src;
+            // Даем браузеру долю секунды для отрисовки flex, затем добавляем класс для анимации
+            setTimeout(() => modal.classList.add("active"), 10);
             
-            // Блокируем прокрутку страницы, пока фото открыто
-            document.body.style.overflow = "hidden"; 
+            modalImg.src = galleryImages[currentIndex];
+            document.body.style.overflow = "hidden"; // Блокируем скролл фона
         }
 
-        // Функция для закрытия модального окна
         function closeModal() {
             const modal = document.getElementById("imageModal");
             modal.classList.remove("active");
             
-            // Ждем окончания анимации перед скрытием
             setTimeout(() => {
                 modal.style.display = "none";
-                document.body.style.overflow = "auto"; // Возвращаем прокрутку
+                document.body.style.overflow = "auto"; // Возвращаем скролл
             }, 300);
         }
 
-        // Закрытие по клику на фон (вне картинки)
+        function changeImage(direction) {
+            currentIndex += direction;
+
+            // Зацикливаем карусель
+            if (currentIndex < 0) {
+                currentIndex = galleryImages.length - 1;
+            } else if (currentIndex >= galleryImages.length) {
+                currentIndex = 0;
+            }
+
+            const modalImg = document.getElementById("modalImg");
+            // Простая анимация смены кадра
+            modalImg.style.opacity = 0;
+            setTimeout(() => {
+                modalImg.src = galleryImages[currentIndex];
+                modalImg.style.opacity = 1;
+            }, 150); 
+        }
+
+        // Закрытие по клику вне картинки
         window.onclick = function(event) {
             const modal = document.getElementById("imageModal");
             if (event.target == modal) {
                 closeModal();
             }
         }
-        
-        // Закрытие по нажатию на Esc
+
+        // Управление с клавиатуры (Стрелки влево/вправо и Esc)
         document.addEventListener('keydown', function(event) {
-            if (event.key === "Escape") {
-                closeModal();
+            const modal = document.getElementById("imageModal");
+            // Проверяем, открыто ли модальное окно
+            if (modal.style.display === "flex" || modal.classList.contains("active")) {
+                if (event.key === "Escape") {
+                    closeModal();
+                } else if (event.key === "ArrowRight") {
+                    changeImage(1);
+                } else if (event.key === "ArrowLeft") {
+                    changeImage(-1);
+                }
             }
         });
     </script>
