@@ -59,7 +59,7 @@
         }
 
         /* =========================================
-           ГИРЛЯНДА (Теперь с идеальным проводом)
+           ГИРЛЯНДА
            ========================================= */
         .garland {
             position: absolute;
@@ -80,7 +80,6 @@
         .garland-arc.center { left: 37%; width: 26%; }
         .garland-arc.right  { left: 71%; width: 26%; }
 
-        /* SVG-провод */
         .garland-arc svg {
             position: absolute;
             top: 0; left: 0;
@@ -95,7 +94,6 @@
             stroke-linecap: round;
         }
 
-        /* Лампочки теперь точно на проводе */
         .bulb {
             position: absolute;
             width: 8px; height: 14px;
@@ -107,7 +105,6 @@
             z-index: 2;
         }
 
-        /* Вычисленные позиции: top - это высота провода в этой точке */
         .bulb.pos-1 { left: 15%; top: 30.5px; animation-delay: 0.2s; }
         .bulb.pos-2 { left: 50%; top: 60px; animation-delay: 0.7s; }
         .bulb.pos-3 { left: 85%; top: 30.5px; animation-delay: 1.2s; }
@@ -235,7 +232,7 @@
             border: none;
         }
 
-        /* === РАДИО-ПОДПИСЬ ПОД ВИДЕО === */
+        /* === РАДИО-ПОДПИСЬ: МИГАЮЩИЙ КРУЖОК И РУКОПИСНЫЙ ТЕКСТ === */
         .radio-caption {
             position: absolute;
             bottom: 0.4rem; 
@@ -244,19 +241,26 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            gap: 8px;
+            gap: 10px;
             color: var(--paper-text);
-            font-family: 'Courier Prime', monospace;
-            font-size: 0.95rem;
+            font-family: 'Caveat', cursive;
+            font-size: 1.5rem;
             font-weight: 700;
             letter-spacing: 0.02em;
-            text-transform: uppercase;
-            opacity: 0.85;
+            opacity: 0.9;
         }
 
-        .radio-icon {
-            font-size: 1.1rem;
-            animation: blink 1.5s infinite;
+        /* Оранжевый мигающий кружок (вместо эмодзи) */
+        .radio-dot {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            background-color: var(--accent-bright);
+            border-radius: 50%;
+            box-shadow: 0 0 8px var(--accent-bright), 0 0 15px var(--accent-color);
+            animation: pulse 1.5s infinite ease-in-out;
+            margin-bottom: 2px; /* Выравнивание по тексту */
+            flex-shrink: 0;
         }
 
         .radio-text {
@@ -264,9 +268,9 @@
             display: inline-block;
         }
 
-        @keyframes blink {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0.2; }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.3; transform: scale(0.85); }
         }
 
         .download-section {
@@ -820,7 +824,8 @@
             .garland-arc.center { left: 25%; width: 50%; }
 
             /* Радио-подпись на мобилках чуть меньше */
-            .radio-caption { font-size: 0.8rem; }
+            .radio-caption { font-size: 1.2rem; gap: 8px; }
+            .radio-dot { width: 8px; height: 8px; }
 
             .carousel-btn { display: none; }
             .gallery-grid { padding: 1rem 0; }
@@ -879,9 +884,9 @@
                 </iframe>
             </div>
             
-            <!-- РАДИО-ПОДПИСЬ -->
+            <!-- РАДИО-ПОДПИСЬ (Оранжевый кружок + рукописный текст) -->
             <div class="radio-caption">
-                <span class="radio-icon">📻</span>
+                <span class="radio-dot"></span>
                 <span id="radio-text" class="radio-text">Приём-приём! Запись вечера загружена...</span>
             </div>
         </div>
@@ -1180,7 +1185,7 @@
             sparksContainer.appendChild(spark);
         }
 
-        // --- Радио-эфир (динамические фразы под видео) ---
+        // --- Радио-эфир (динамические фразы, 5 секунд) ---
         const radioPhrases = [
             "Приём-приём! Запись вечера загружена...",
             "Всем оставаться на местах! Танцы до утра.",
@@ -1206,7 +1211,7 @@
                 radioText.textContent = radioPhrases[phraseIndex];
                 radioText.style.opacity = 1;
             }, 300); // Ждём, пока текст исчезнет
-        }, 4000); // Каждые 4 секунды
+        }, 5000); // Каждые 5 секунд
 
         // --- Карусель ---
         const galleryGrid = document.getElementById('galleryGrid');
