@@ -8,37 +8,34 @@
     
     <style>
         :root {
-            /* Тёмный фон */
             --bg-color: #16130f;
             --bg-deep: #0f0c08;
             --text-color: #ddd6c8;
             --text-muted: #8a7e6f;
-
-            /* Акцент — уголь/янтарь */
             --accent-color: #d17b3f;
             --accent-bright: #e8944f;
-
-            /* Бумага */
             --paper-bg: #ece4d3;
             --paper-text: #2b241d;
             --paper-line: rgba(120, 100, 70, 0.08);
-
-            /* Подложки под фото — явно бежевые, чтобы не выглядели белыми на мобиле */
             --photo-paper: #f2e8d4;
-
-            /* Рукописный */
             --handwritten: #5a3f2b;
             --handwritten-soft: #423a31;
-
-            /* Тени */
             --shadow-dark: rgba(0, 0, 0, 0.55);
             --shadow-warm: rgba(40, 25, 10, 0.45);
         }
 
         * { box-sizing: border-box; margin: 0; padding: 0; }
 
+        /* === ОБНОВЛЕННЫЙ ФОН === */
         body {
             background-color: var(--bg-color);
+            /* Накладываем тёмный градиент поверх картинки, чтобы текст читался */
+            background-image: 
+                linear-gradient(rgba(22, 19, 15, 0.65), rgba(22, 19, 15, 0.85)),
+                url('background.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
             color: var(--text-color);
             font-family: 'EB Garamond', 'Times New Roman', Georgia, serif;
             font-size: 17px;
@@ -49,11 +46,19 @@
             text-rendering: optimizeLegibility;
         }
 
+        /* Параллакс-эффект для фона только на десктопе (чтобы на телефонах не дёргалось) */
+        @media (min-width: 769px) {
+            body {
+                background-attachment: fixed;
+            }
+        }
+
         .vignette {
             position: fixed;
             top: 0; left: 0;
             width: 100%; height: 100%;
-            background: radial-gradient(ellipse at center, transparent 45%, rgba(15, 10, 6, 0.78) 100%);
+            /* Чуть усилили затемнение по краям, чтобы текст не сливался с лесом */
+            background: radial-gradient(ellipse at center, transparent 30%, rgba(10, 7, 4, 0.85) 100%);
             pointer-events: none;
             z-index: 100;
         }
@@ -75,8 +80,8 @@
             letter-spacing: 0.14em;
             color: #f4ede0;
             text-shadow:
-                0 0 30px rgba(209, 123, 63, 0.4),
-                0 4px 10px rgba(0, 0, 0, 0.55);
+                0 0 30px rgba(209, 123, 63, 0.5),
+                0 4px 10px rgba(0, 0, 0, 0.8);
             margin-bottom: -0.4rem;
             padding-left: 0.14em;
         }
@@ -84,14 +89,15 @@
         .subtitle {
             font-family: 'Caveat', cursive;
             font-size: 2rem;
-            color: var(--accent-color);
+            color: var(--accent-bright);
             margin-bottom: 1.5rem;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.8);
         }
 
         .main-media-container {
             background: var(--photo-paper);
             padding: 1rem 1rem 3.5rem 1rem;
-            box-shadow: 0 12px 35px var(--shadow-dark);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.8);
             transform: rotate(-1deg);
             max-width: 900px;
             width: 100%;
@@ -135,7 +141,8 @@
 
         .btn {
             font-family: 'Courier Prime', 'Courier New', monospace;
-            background: #1f1b16;
+            background: rgba(31, 27, 22, 0.85); /* Полупрозрачные кнопки, чтобы фон сквозил */
+            backdrop-filter: blur(5px);
             color: var(--text-color);
             text-decoration: none;
             padding: 10px 20px;
@@ -154,7 +161,7 @@
             background: var(--accent-color);
             color: #1a1410;
             border-color: var(--accent-bright);
-            box-shadow: 0 0 22px rgba(232, 148, 79, 0.55);
+            box-shadow: 0 0 22px rgba(232, 148, 79, 0.6);
         }
 
         .story-section {
@@ -173,7 +180,7 @@
             border-radius: 2px;
             box-shadow:
                 inset 0 0 60px rgba(80, 60, 30, 0.08),
-                0 12px 35px var(--shadow-dark);
+                0 15px 40px rgba(0,0,0,0.8); /* Усилили тень, чтобы бумага выделялась на фоне фото */
         }
 
         .paper-wrap::after {
@@ -217,7 +224,6 @@
         }
         .paper::-webkit-scrollbar-thumb:hover { background: var(--accent-bright); }
 
-        /* === Основной текст === */
         .paper > p {
             margin-bottom: 1rem;
             font-family: 'EB Garamond', 'Times New Roman', Georgia, serif;
@@ -230,7 +236,6 @@
 
         .paper > p:first-of-type { text-indent: 0; }
 
-        /* === Описания кадров — как цитаты === */
         .paper .frame-text > p {
             margin-bottom: 0.8rem;
             font-family: 'EB Garamond', 'Times New Roman', Georgia, serif;
@@ -244,7 +249,6 @@
         .paper .dialog-line,
         .paper .closing { text-indent: 0; }
 
-        /* === Фото в интро === */
         .note-photo-container {
             float: left;
             margin: 0.3rem 1.5rem 1rem 0;
@@ -300,7 +304,6 @@
             margin: 0;
         }
 
-        /* === Разделитель === */
         .scene-break {
             text-align: center;
             margin: 1rem 0;
@@ -314,7 +317,6 @@
             text-indent: 0;
         }
 
-        /* === БЛОК КАДРА (базово — мобилка) === */
         .frame-block {
             position: relative;
             margin: 1.5rem 0;
@@ -361,7 +363,6 @@
             display: block;
         }
 
-        /* === ДЕСКТОП: выезжающая картинка + contain === */
         @media (min-width: 769px) {
             .frame-block {
                 overflow: hidden;
@@ -385,7 +386,6 @@
                 transition: transform 0.55s cubic-bezier(0.25, 0.8, 0.25, 1);
                 box-shadow: 4px 0 14px -4px rgba(0,0,0,0.35);
                 cursor: pointer;
-                /* Полупрозрачная «морозная» подложка цвета бумаги */
                 background: rgba(236, 228, 211, 0.72);
                 -webkit-backdrop-filter: blur(10px) saturate(120%);
                 backdrop-filter: blur(10px) saturate(120%);
@@ -431,7 +431,6 @@
             text-indent: 0;
         }
 
-        /* === Плашка-подсказка === */
         .scroll-hint {
             position: absolute;
             bottom: 12px;
@@ -457,7 +456,6 @@
             50%      { transform: translateX(-50%) translateY(4px); }
         }
 
-        /* === Карусель === */
         .gallery-section {
             padding: 1rem 1rem 2rem 1rem;
             text-align: center;
@@ -474,6 +472,7 @@
             color: var(--accent-bright);
             text-transform: uppercase;
             padding-left: 0.18em;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.8);
         }
 
         .carousel-wrapper {
@@ -500,11 +499,12 @@
             justify-content: center;
             transition: background 0.3s, box-shadow 0.3s;
             line-height: 1;
+            backdrop-filter: blur(5px);
         }
 
         .carousel-btn:hover {
             background: var(--accent-bright);
-            box-shadow: 0 0 20px rgba(232, 148, 79, 0.5);
+            box-shadow: 0 0 20px rgba(232, 148, 79, 0.6);
         }
 
         .gallery-grid {
@@ -520,22 +520,24 @@
 
         .gallery-grid::-webkit-scrollbar { display: none; }
 
-      .polaroid {
-    flex: 0 0 300px;
-    /* background: var(--photo-paper); */
-    /* padding: 0.8rem; */
-    box-shadow: 0 6px 18px var(--shadow-warm);
-    transition: transform 0.3s, box-shadow 0.3s;
-    cursor: pointer;
-    position: relative;
-}
+        /* === ВОССТАНОВЛЕННЫЕ ПОДЛОЖКИ ГАЛЕРЕИ === */
+        .polaroid {
+            flex: 0 0 300px;
+            background: var(--photo-paper);
+            padding: 0.8rem;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.6); /* Тень темнее, так как фон теперь тоже тёмный и фото */
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+            position: relative;
+        }
 
         .polaroid:nth-child(even) { transform: rotate(1.5deg); }
         .polaroid:nth-child(odd) { transform: rotate(-1.5deg); }
+        
         .polaroid:hover {
-            transform: scale(1.02) rotate(0deg);
+            transform: scale(1.03) rotate(0deg);
             z-index: 10;
-            box-shadow: 0 10px 26px var(--shadow-warm);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.8);
         }
 
         .polaroid img {
@@ -548,16 +550,19 @@
         .audio-section {
             padding: 1rem 1rem 3rem 1rem;
             text-align: center;
-            background: rgba(0, 0, 0, 0.35);
+            background: rgba(10, 7, 4, 0.6); /* Сделали подложку аудио полупрозрачной */
+            backdrop-filter: blur(5px);
             position: relative;
             z-index: 10;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            border-bottom: 1px solid rgba(255,255,255,0.05);
         }
 
         .audio-desc {
             font-family: 'Caveat', cursive;
             font-size: 1.4rem;
             margin-bottom: 1rem;
-            color: var(--text-muted);
+            color: var(--text-color);
         }
 
         audio {
@@ -569,12 +574,13 @@
         footer {
             text-align: center;
             padding: 2rem 1rem;
-            border-top: 1px solid #2a241d;
+            border-top: 1px solid rgba(255,255,255,0.1);
             font-family: 'Courier Prime', 'Courier New', monospace;
             font-size: 1rem;
             position: relative;
             z-index: 10;
             color: var(--text-color);
+            background: rgba(10, 7, 4, 0.8);
         }
 
         footer .small {
@@ -584,7 +590,6 @@
             letter-spacing: 0.03em;
         }
 
-        /* === Модалка === */
         .modal {
             display: none; 
             position: fixed;
@@ -601,7 +606,6 @@
 
         .modal.active { opacity: 1; }
 
-        /* Без подложки и рамки — фото «парит» на тёмном фоне */
         .modal-content {
             max-width: 85vw;
             max-height: 85vh;
@@ -684,7 +688,7 @@
 
     <header class="hero">
         <h1>WE WERE HERE</h1>
-        <p class="subtitle">Архив безымянного фотографа</p>
+        <p class="subtitle">Записки безымянного фотографа</p>
         
         <div class="main-media-container">
             <div class="video-wrapper">
@@ -728,7 +732,6 @@
 
                     <div class="scene-break">* * *</div>
 
-                    <!-- ============ КАДР 1 ============ -->
                     <div class="frame-block">
                         <div class="frame-text">
                             <h3 class="frame-title">Первый кадр</h3>
@@ -740,7 +743,6 @@
                         </div>
                     </div>
 
-                    <!-- ============ КАДР 2 ============ -->
                     <div class="frame-block">
                         <div class="frame-text">
                             <h3 class="frame-title">Второй кадр</h3>
@@ -752,7 +754,6 @@
                         </div>
                     </div>
 
-                    <!-- ============ КАДР 3 ============ -->
                     <div class="frame-block">
                         <div class="frame-text">
                             <h3 class="frame-title">Третий кадр</h3>
@@ -764,7 +765,6 @@
                         </div>
                     </div>
 
-                    <!-- ============ КАДР 4 ============ -->
                     <div class="frame-block">
                         <div class="frame-text">
                             <h3 class="frame-title">Четвертый кадр</h3>
@@ -776,7 +776,6 @@
                         </div>
                     </div>
 
-                    <!-- ============ КАДР 5 ============ -->
                     <div class="frame-block">
                         <div class="frame-text">
                             <h3 class="frame-title">Пятый кадр</h3>
