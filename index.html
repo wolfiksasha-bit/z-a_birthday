@@ -499,11 +499,11 @@
             }
 
             /* Внутренняя рамка для самой фотографии */
-            .frame-peek img {
-                object-fit: contain;
-                border: 1px solid rgba(0,0,0,0.1);
-                background: #111;
-            }
+           .frame-peek img {
+    object-fit: contain;
+    border: 1px solid rgba(0,0,0,0.1);
+    background: var(--photo-paper);
+}
 
             .frame-block:has(.frame-peek:hover) .frame-peek {
                 transform: translateX(0);
