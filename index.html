@@ -4,9 +4,69 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>WE WERE HERE | Архив</title>
-    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;700&family=Cinzel:wght@600;700&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
     
     <style>
+/* =========================================
+   ЛОКАЛЬНЫЕ ШРИФТЫ
+   Все файлы находятся в папке fonts
+   ========================================= */
+
+@font-face {
+    font-family: "EB Garamond";
+    src: url("./fonts/EBGaramond-Regular.ttf") format("truetype");
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "EB Garamond";
+    src: url("./fonts/EBGaramond-Italic.ttf") format("truetype");
+    font-style: italic;
+    font-weight: 400;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Caveat";
+    src: url("./fonts/Caveat-VariableFont_wght.ttf") format("truetype");
+    font-style: normal;
+    font-weight: 400 700;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Cinzel";
+    src: url("./fonts/Cinzel-VariableFont_wght.ttf") format("truetype");
+    font-style: normal;
+    font-weight: 400 900;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Cormorant SC";
+    src: url("./fonts/CormorantSC-SemiBold.ttf") format("truetype");
+    font-style: normal;
+    font-weight: 600;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Anonymous Pro";
+    src: url("./fonts/AnonymousPro-Regular.ttf") format("truetype");
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Anonymous Pro";
+    src: url("./fonts/AnonymousPro-Bold.ttf") format("truetype");
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+}
+        
         :root {
             --bg-color: #16130f;
             --bg-deep: #0f0c08;
@@ -282,7 +342,7 @@
         }
 
         .btn {
-            font-family: 'Courier Prime', 'Courier New', monospace;
+            font-family: 'Anonymous Pro', 'Courier New', monospace;
             background: rgba(31, 27, 22, 0.85);
             backdrop-filter: blur(5px);
             color: var(--text-color);
@@ -609,8 +669,8 @@
         }
 
         .gallery-section h2, .audio-section h2 {
-            font-family: 'Cinzel', 'Times New Roman', serif;
-            font-weight: 700;
+    font-family: 'Cormorant SC', 'Times New Roman', serif;
+    font-weight: 600;
             font-size: 1.65rem;
             letter-spacing: 0.18em;
             margin-bottom: 0.4rem;
@@ -720,7 +780,7 @@
             text-align: center;
             padding: 2rem 1rem;
             border-top: 1px solid rgba(255,255,255,0.1);
-            font-family: 'Courier Prime', 'Courier New', monospace;
+            font-family: 'Anonymous Pro', 'Courier New', monospace;
             font-size: 1rem;
             position: relative;
             z-index: 10;
