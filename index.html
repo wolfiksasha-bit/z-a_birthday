@@ -823,9 +823,23 @@
             .garland-arc.right { display: none; }
             .garland-arc.center { left: 25%; width: 50%; }
 
-            /* Радио-подпись на мобилках чуть меньше */
-            .radio-caption { font-size: 1.2rem; gap: 8px; }
-            .radio-dot { width: 8px; height: 8px; }
+            /* Радио-подпись на мобилках — компактная, чтобы не перекрывать видео */
+.radio-caption {
+    font-size: 0.95rem;        /* было 1.2rem — заметно меньше */
+    gap: 6px;
+    bottom: 0.2rem;
+    padding: 0 12px;
+    line-height: 1.15;
+    letter-spacing: 0;
+    text-align: center;
+    align-items: flex-start;   /* чтобы кружок был на уровне первой строки */
+}
+.radio-dot {
+    width: 6px;                /* был 8px */
+    height: 6px;
+    margin-top: 4px;           /* выравниваем по первой строке текста */
+}
+            
 
             .carousel-btn { display: none; }
             .gallery-grid { padding: 1rem 0; }
